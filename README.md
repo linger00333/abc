@@ -2,7 +2,7 @@
 
 An English-only evidence and reproduction package for monocular BEV road elevation estimation, attention-anchored fine-feature sampling (AFS), and decoupled image-attitude shift (IAS) / metadata bias (MB) evaluation.
 
-Snapshot: **2026-10-25**. This package reorganizes existing experiments and adds offline analysis. It does not add training or model inference runs.
+Base evidence snapshot: **2026-10-25**. Self-collected three-seed update: **2026-12-03** (Asia/Shanghai). The update imports completed training and test summaries; the offline reproduction commands do not launch training or model inference.
 
 ## Main results
 
@@ -19,7 +19,18 @@ The pitch advantage is conditional: EF-Elev overtakes the augmented stale-projec
 
 ![Signed RSRD attitude curves with seed SD and the training range](figures/rsrd_ias_signed.png)
 
-The latest self-collected comparison uses 2,552 / 1,205 / 988 fixed training / validation / test frames, seed307, and validation-selected checkpoints.
+The latest self-collected comparison uses **2,552 / 1,205 / 988** fixed training / validation / test frames and seeds **307, 1101 and 2202**. Each run completed 30 epochs; its checkpoint was selected by the lowest complete validation MAE and frozen before test evaluation. The following numbers are **988-frame test MAE in cm**, not validation scores.
+
+| Seed | Stereo RoadBEV + Aug | Monocular EF-Elev, with AFS |
+|---|---:|---:|
+| 307 | 2.2498 | 1.9843 |
+| 1101 | 2.1934 | 2.1018 |
+| 2202 | 2.2898 | 1.9836 |
+| Mean +/- sample SD | 2.2443 +/- 0.0485 | **2.0233 +/- 0.0681** |
+
+EF-Elev has **9.85% lower mean test MAE** across these three seeds. See the [full metrics and validation/test distinction](docs/SELF_COLLECTED_MULTISEED.md), [per-seed table](results/selfcollected_v2_multiseed.csv), [seed summary](results/selfcollected_v2_multiseed_summary.csv), and [machine-readable aggregate results](evidence/references/selfcollected_v2_multiseed.json). This self-collected result is separate from the RSRD clean-accuracy advantage of RoadBEV + Aug above.
+
+The original **seed307-only** test subsets and figure are retained below; their subset scores are not three-seed averages.
 
 | Test subset | Frames | Stereo RoadBEV + Aug | Monocular EF-Elev | EF MAE reduction |
 |---|---:|---:|---:|---:|
@@ -37,6 +48,7 @@ These subsets overlap. Native input modalities, augmentations and training setti
 - [Experiment protocol and limitations](docs/PROTOCOL.md): input dependencies, GT frames, masks, selection, versions and statistics.
 - [Review-response evidence map](docs/REVIEW_RESPONSE.md): what the existing experiments resolve and what remains untested.
 - [Results interpretation](docs/RESULTS.md): ablations, shape analysis, real attitude groups, anchors and historical efficiency.
+- [Self-collected three-seed results](docs/SELF_COLLECTED_MULTISEED.md): validation selection and aggregate test metrics for both methods.
 - [Joint pitch-roll results](docs/RSRD_JOINT_ROTATION.md): the completed RSRD-dense four-sign evaluation, visibility scopes and three-seed records.
 - [Figure index and captions](docs/FIGURES.md): qualitative successes, all seeds for the same frames, and epoch40 supplements.
 - [Reproduction guide](docs/REPRODUCIBILITY.md): offline reconstruction, prediction-cache evaluation and optional checkpoint replay.

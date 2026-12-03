@@ -1,6 +1,6 @@
 # Acceptance report
 
-Evidence snapshot: 2026-10-25. The machine-readable package result is [verification_report.json](../verification_report.json); the immutable file inventory is [SHA256SUMS.json](../SHA256SUMS.json).
+Base evidence snapshot:2026-10-25; self-collected three-seed update:2026-12-03 (Asia/Shanghai). The machine-readable package result is [verification_report.json](../verification_report.json); the file inventory is [SHA256SUMS.json](../SHA256SUMS.json).
 
 ## Completed checks
 
@@ -8,6 +8,7 @@ Evidence snapshot: 2026-10-25. The machine-readable package result is [verificat
 - Reconstructed288 additional Oracle/metadata conditions from source-bound frame tables.
 - Recomputed three clean shape metrics from saved prediction arrays for six configurations, three seeds and296 frames per seed. No model inference was used.
 - Verified identical latest988 test IDs, the42/120/139 subsets and23-frame overlap, and the disjoint2552/1205/988 split lists.
+- Checked the six added self-collected method/seed aggregates against completed source reports and verified their means and sample SD. The public update includes separately labeled validation-selected epochs and final test metrics; additional per-frame evidence remains local.
 - Verified qualitative array MAEs against the full-test frame records, shared scales, retained GT holes and explicit epoch/selection labels.
 - Tested strict0.5 cm threshold behavior, invalid predictions, equal-frame weighting, seed-level condition averaging, missing-condition rejection, independent plane removal, exact prediction ID ordering, and preservation of decimal sample IDs in exported filenames.
 - Rebuilt the release tables and figures in the isolated pinned offline environment. Source and generated file hashes are preserved; PDF timestamps are omitted to permit deterministic same-environment reconstruction.
@@ -16,7 +17,7 @@ Evidence snapshot: 2026-10-25. The machine-readable package result is [verificat
 
 ## Explicit validation limits
 
-No full checkpoint replay, new GPU inference, training or new acquisition was performed. Existing checkpoint hashes and original inference reports are provenance, not evidence that every model was rerun during packaging. Portable clean replay is supplied for RSRD methods and self-collected monocular EF; modified self-collected stereo RoadBEV is evaluated through existing prediction caches.
+The offline packaging checks do not perform full checkpoint replay, GPU inference, training or new acquisition. The2026-12-03 update imports separately completed A100 runs for the two additional self-collected seeds per method; source checks and scope are recorded in the [three-seed report](SELF_COLLECTED_MULTISEED.md). Existing checkpoint hashes and original inference reports are provenance, not evidence that every model was rerun during packaging. Portable clean replay is supplied for RSRD methods and self-collected monocular EF; modified self-collected stereo RoadBEV is evaluated through existing prediction caches.
 
 The RSRD test metadata does not resolve true acquisition-session/route membership. Its five dates are not five proven independent routes. Latest self-collected resampling is conditional within one acquisition session. Source comments and historical efficiency records may describe older pilot assumptions; qualified release documentation takes precedence.
 

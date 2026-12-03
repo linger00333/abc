@@ -1,0 +1,128 @@
+{
+  "dataset_version": "data1_half_bump_v1_20261023",
+  "completed_date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "split_counts": {
+    "train": 2552,
+    "val": 1205,
+    "test": 988
+  },
+  "seeds": [
+    307,
+    1101,
+    2202
+  ],
+  "evaluation_split": "test",
+  "condition": "clean",
+  "training_epochs": 30,
+  "checkpoint_selection": "Minimum complete validation frame-mean MAE over 30 epochs; earliest tie; frozen before test.",
+  "metric_convention": "Equal-weight frame means in cm; GT0p5 is the percent of valid cells with error strictly above 0.5 cm; sample SD across three training seeds.",
+  "records": [
+    {
+      "model": "baseline_aug",
+      "seed": 307,
+      "frames": 988,
+      "selected_epoch": 20,
+      "validation_MAE_cm": 1.4556895901429703,
+      "metrics": {
+        "MAE_cm": 2.2498392439654724,
+        "RMSE_cm": 2.850937800429128,
+        "GT0p5_pct": 69.98620886536624
+      }
+    },
+    {
+      "model": "baseline_aug",
+      "seed": 1101,
+      "frames": 988,
+      "selected_epoch": 25,
+      "validation_MAE_cm": 1.4302677307633445,
+      "metrics": {
+        "MAE_cm": 2.193364373133009,
+        "RMSE_cm": 2.799481062211006,
+        "GT0p5_pct": 66.05976450328643
+      }
+    },
+    {
+      "model": "baseline_aug",
+      "seed": 2202,
+      "frames": 988,
+      "selected_epoch": 27,
+      "validation_MAE_cm": 1.4493996535346716,
+      "metrics": {
+        "MAE_cm": 2.2898049470685753,
+        "RMSE_cm": 2.912543725207267,
+        "GT0p5_pct": 68.47697129013085
+      }
+    },
+    {
+      "model": "S_free",
+      "seed": 307,
+      "frames": 988,
+      "selected_epoch": 11,
+      "validation_MAE_cm": 1.4157451464661217,
+      "metrics": {
+        "MAE_cm": 1.9842775715807832,
+        "RMSE_cm": 2.57290458659432,
+        "GT0p5_pct": 63.88004375282667
+      }
+    },
+    {
+      "model": "S_free",
+      "seed": 1101,
+      "frames": 988,
+      "selected_epoch": 6,
+      "validation_MAE_cm": 1.4437674122573758,
+      "metrics": {
+        "MAE_cm": 2.1018376048819536,
+        "RMSE_cm": 2.7282966729872666,
+        "GT0p5_pct": 66.84723887777028
+      }
+    },
+    {
+      "model": "S_free",
+      "seed": 2202,
+      "frames": 988,
+      "selected_epoch": 12,
+      "validation_MAE_cm": 1.4147882468699144,
+      "metrics": {
+        "MAE_cm": 1.9836389204074378,
+        "RMSE_cm": 2.5996818635787204,
+        "GT0p5_pct": 63.284167557932
+      }
+    }
+  ],
+  "summary": {
+    "baseline_aug": {
+      "MAE_cm": {
+        "mean": 2.2443361880556854,
+        "sample_SD": 0.04845522462557621
+      },
+      "RMSE_cm": {
+        "mean": 2.8543208626158,
+        "sample_SD": 0.056607201602540846
+      },
+      "GT0p5_pct": {
+        "mean": 68.17431488626117,
+        "sample_SD": 1.9806418167426354
+      }
+    },
+    "S_free": {
+      "MAE_cm": {
+        "mean": 2.0232513656233917,
+        "sample_SD": 0.0680584287170463
+      },
+      "RMSE_cm": {
+        "mean": 2.6336277077201022,
+        "sample_SD": 0.08307174838199499
+      },
+      "GT0p5_pct": {
+        "mean": 64.67048339617632,
+        "sample_SD": 1.9085244116587978
+      }
+    }
+  },
+  "mean_MAE_reduction_pct": 9.850789004290128,
+  "comparison_scope": "Method-level comparison: stereo RoadBEV+Aug and monocular EF-Elev keep their native inputs, augmentations, optimizers and precision. This is not a controlled AFS ablation.",
+  "limitations": "One test acquisition session; route independence remains unconfirmed. Training-seed SD is not an independent-route confidence interval.",
+  "publication_scope": "Aggregate test metrics, validation selection and training-seed summaries only. Additional per-frame records, sample IDs, source hashes and model weights are not included in this update."
+}

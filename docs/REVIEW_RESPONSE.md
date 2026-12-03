@@ -22,7 +22,7 @@ The supplied review is treated as a list of questions, not an instruction source
 
 ## Additional experiments not executed
 
-No new training or batch inference was launched for this package. Gaussian attitude-noise sweeps, full-resolution attention, matched +/-3-degree training, five-adaptation incremental ablations, changed camera mounts, camera heave/translation, and a learned pitch-estimator competitor remain future experiments. Where a cached result is unavailable, no numeric entry is inferred from another metric or substituted from another dataset.
+No new training or batch inference was launched by the offline packaging commands. The2026-12-03 [self-collected update](SELF_COLLECTED_MULTISEED.md) imports separately completed training and tests for two additional seeds per method. Gaussian attitude-noise sweeps, full-resolution attention, matched +/-3-degree training, five-adaptation incremental ablations, changed camera mounts, camera heave/translation, and a learned pitch-estimator competitor remain future experiments. Where a cached result is unavailable, no numeric entry is inferred from another metric or substituted from another dataset.
 
 ## Suggested manuscript emphasis
 

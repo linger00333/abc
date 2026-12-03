@@ -15,6 +15,8 @@ python -m scripts.verify_release
 
 `build_tables` checks 318 formal cached conditions against the preserved source metrics, reconstructs 288 supplementary Oracle/MB conditions, and keeps self-collected versions separate. `paired_analysis` creates the complete latest988 improvement ranking and conditional bag-resampling sensitivity. `render_figures` never reads checkpoints or uses a network.
 
+The 2026-12-03 [self-collected update](SELF_COLLECTED_MULTISEED.md) adds aggregate results for both methods and all three seeds. The new `selfcollected_v2_multiseed.csv` and `selfcollected_v2_multiseed_summary.csv` preserve completed source-report aggregates; additional per-frame evidence is not included in this public update. `build_tables`, existing self-collected subset figures and `paired_analysis` retain their original seed307 scope and do not rebuild these added aggregate tables.
+
 For reconstruction in another output directory, use `python -m scripts.build_tables --output build/tables` and `python -m scripts.render_figures --output build/figures`. The figure script reads the checked-in `results/` tables. PNGs and PDFs are both exported; PDF metadata timestamps are not expected to be byte-identical between renders.
 
 ## Evaluate your saved prediction cache
@@ -70,4 +72,4 @@ Historical configs are retained verbatim inside provenance wrappers. Their absol
 
 ## What was validated during packaging
 
-The offline numerical, pairing, export, language and integrity checks were run. Original source/array hashes and checkpoint identifiers are recorded. CPU-only native projection checks were run. No new GPU model forward, training update, or batch inference was performed. A future full replay must establish parity against the supplied frame records in its chosen runtime before its outputs replace canonical results.
+The offline numerical, pairing, export, language and integrity checks were run. Original source/array hashes and checkpoint identifiers are recorded. CPU-only native projection checks were run. Offline packaging does not perform GPU model forward, training updates or batch inference. The2026-12-03 update imports the separately completed A100 training and test results documented in the three-seed report. A future full replay must establish parity against the supplied frame records in its chosen runtime before its outputs replace canonical results.

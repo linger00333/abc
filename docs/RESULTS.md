@@ -37,9 +37,11 @@ Historical pilot figures used other relief-region definitions. Their ratios must
 
 ## Latest self-collected comparison
 
-The latest fixed-988 comparison favors EF at the method level: 1.984 versus 2.250 cm overall, and 1.776 versus 1.968 cm on the 139-frame motion union. All 988 paired frame errors and all-frame improvement rankings are supplied. The 42-frame instantaneous subset, 120-frame recurrent context, and their union are not independent test sets.
+The [completed three-seed fixed-988 comparison](SELF_COLLECTED_MULTISEED.md) gives test MAE 2.023251 +/- 0.068058 cm for EF-Elev and 2.244336 +/- 0.048455 cm for RoadBEV + Aug (mean +/- sample SD across seeds 307/1101/2202), a 9.85% reduction in mean MAE. Every run completed 30 epochs and used validation-selected weights frozen before test evaluation. Aggregate test metrics and validation-selected epochs are supplied separately from the original seed307 evidence.
 
-The result is promising for the defined residual task, with the modalities, native training differences, single seed, one acquisition session and exploratory label construction stated explicitly. It cannot establish that AFS caused the difference or that the model generalizes to an independent route or camera mount.
+The original seed307 test result remains1.984 versus2.250 cm overall, and1.776 versus1.968 cm on the139-frame motion union. Its42-frame instantaneous subset,120-frame recurrent context, union, figure and all-frame improvement rankings remain seed307-only. These overlapping motion groups are not independent test sets.
+
+The result is promising for the defined residual task, with the modalities, native training differences, one acquisition session and exploratory label construction stated explicitly. Three-seed variability does not establish that AFS caused the difference or that the model generalizes to an independent route or camera mount.
 
 ## Older self-collected AFS analysis
 
