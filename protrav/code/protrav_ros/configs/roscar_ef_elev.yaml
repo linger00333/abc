@@ -1,0 +1,86 @@
+# Locked Technical Spec v2.1 for R550 4WD ROS Car (Orin Nano 8GB + ROS1 + A100)
+paths:
+  data_root: /data/lixl/roscar_dataset_20261207
+  gt_root: /data/lixl/protrav_project/gt/roscar_v12
+  splits_dir: /data/lixl/protrav_project/splits
+  calib_path: /data/lixl/roscar_dataset_20261207/gt_preview/calibration_planb_v5/best_calibration.json
+  pretrained_backbone: /home/lixl/Project/roadbev_5mix/generated/efficientnet_b6_lukemelas-c76e70fd.pth
+
+camera:
+  img_raw_hw: [480, 640]
+  crop_v_min: 224
+  img_in_hw: [256, 640]
+  K_raw:
+    - [523.6493644825063, 0.0, 319.5]
+    - [0.0, 523.6493644825063, 239.5]
+    - [0.0, 0.0, 1.0]
+  K_crop:
+    - [523.6493644825063, 0.0, 319.5]
+    - [0.0, 523.6493644825063, 15.5]
+    - [0.0, 0.0, 1.0]
+
+bev:
+  roi_x: [-0.90, 0.90]
+  roi_z: [1.20, 4.08]
+  res: 0.03
+  H_bev: 96
+  W_bev: 60
+  num_y: 40
+  num_grids: [60, 40, 96]  # [W_bev, num_y, H_bev]
+  base_c_m: 0.178
+
+elevation_head:
+  num_bins: 80
+  elev_min_cm: -20.0
+  elev_max_cm: 20.0
+  cla_res_cm: 0.5
+  overflow_clamp_cm: 19.75
+
+ef_elev:
+  dim: 128
+  num_heads: 4
+  num_layers: 2
+  attn_grid: [48, 30]
+  query_chunk: 720
+  fine_hw: [64, 160]
+  pool_size: [32, 80]
+  use_self_attn: true
+  use_afs: true
+  sampler_heads: 4
+  sampler_points: 4
+  sampler_max_px: 16
+  grad_ckpt: false
+
+train_ef:
+  epochs: 30
+  batch_size: 8
+  lr: 0.0003
+  backbone_lr: 0.00002
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  hf_loss:
+    relief_threshold_cm: 1.5
+    relief_weight: 1.0
+    grad: 0.1
+    deplane: 0.1
+    beta_cm: 1.0
+  rot_prob: 0.5
+  rot_max_deg: 1.0
+  color_prob: 0.5
+  color_range: [0.9, 1.1]
+
+train_roadbev:
+  epochs: 30
+  batch_size: 8
+  max_lr: 0.0008
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  pct_start: 0.02
+  div_factor: 20.0
+  anneal_strategy: linear
+  rot_prob: 0.5
+  rot_max_deg: 1.0
+  color_prob: 0.5
+  color_range: [0.9, 1.1]
+
+seeds: [307, 1101, 2202]

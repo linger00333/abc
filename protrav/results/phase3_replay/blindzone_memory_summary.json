@@ -1,0 +1,24 @@
+{
+  "block60_test": {
+    "frames": 543,
+    "resets_gap": 21,
+    "resets_odom_glitch": 14,
+    "single_frame_bz_coverage_pct": 5.938057236399778,
+    "rolling_bz_coverage_all_pct": 52.3446315297144,
+    "moving_frames": 336,
+    "rolling_bz_coverage_moving_pct": 77.30087868480726,
+    "rolling_bz_mae_cm": 0.9688738644167426,
+    "rolling_bz_eval_cells": 653155
+  },
+  "loro_r03_test": {
+    "frames": 264,
+    "resets_gap": 0,
+    "resets_odom_glitch": 6,
+    "single_frame_bz_coverage_pct": 3.6823593073593073,
+    "rolling_bz_coverage_all_pct": 58.8343253968254,
+    "moving_frames": 197,
+    "rolling_bz_coverage_moving_pct": 76.67270969301426,
+    "rolling_bz_mae_cm": 0.28047177297663567,
+    "rolling_bz_eval_cells": 380632
+  }
+}

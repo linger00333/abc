@@ -1,0 +1,221 @@
+{
+  "manifest_path": "/data/lixl/protrav_project/gt/roscar_v12/gt_v12_manifest.csv",
+  "manifest_sha256": "4fb25920751afd5604a37a98ba59f2d82001dfe7740c973a266018328bdcf9fd",
+  "total_active_frames": 3708,
+  "seed": 20261210,
+  "block_size": 60,
+  "guard_frames": 5,
+  "block60": {
+    "splits": {
+      "train": {
+        "total": 2466,
+        "by_rec": {
+          "r01": 1115,
+          "r03": 139,
+          "r04": 1212
+        },
+        "overflow_frames": 176,
+        "parked_frames": 4
+      },
+      "val": {
+        "total": 542,
+        "by_rec": {
+          "r01": 219,
+          "r03": 55,
+          "r04": 268
+        },
+        "overflow_frames": 32,
+        "parked_frames": 0
+      },
+      "test": {
+        "total": 543,
+        "by_rec": {
+          "r01": 235,
+          "r03": 55,
+          "r04": 253
+        },
+        "overflow_frames": 33,
+        "parked_frames": 5
+      }
+    },
+    "guard_band_dropped": 156,
+    "parked_dedup_dropped": 1,
+    "min_cross_split_rec_idx_gap": 6,
+    "block_assign": {
+      "r01": {
+        "0": "train",
+        "1": "train",
+        "2": "train",
+        "3": "train",
+        "4": "test",
+        "5": "train",
+        "6": "train",
+        "7": "train",
+        "8": "train",
+        "9": "val",
+        "10": "train",
+        "11": "train",
+        "12": "train",
+        "13": "test",
+        "14": "train",
+        "15": "train",
+        "16": "train",
+        "17": "test",
+        "18": "train",
+        "19": "train",
+        "20": "train",
+        "21": "train",
+        "22": "val",
+        "23": "train",
+        "24": "val",
+        "25": "val",
+        "26": "test",
+        "27": "train",
+        "28": "test",
+        "29": "train"
+      },
+      "r03": {
+        "0": "train",
+        "1": "test",
+        "2": "val",
+        "3": "train",
+        "4": "train"
+      },
+      "r04": {
+        "0": "val",
+        "1": "train",
+        "2": "train",
+        "3": "train",
+        "4": "train",
+        "5": "train",
+        "6": "test",
+        "7": "train",
+        "8": "test",
+        "9": "test",
+        "10": "train",
+        "11": "val",
+        "12": "train",
+        "13": "train",
+        "14": "train",
+        "15": "train",
+        "16": "train",
+        "17": "test",
+        "18": "train",
+        "19": "train",
+        "20": "train",
+        "21": "train",
+        "22": "val",
+        "23": "train",
+        "24": "test",
+        "25": "train",
+        "26": "train",
+        "27": "val",
+        "28": "val",
+        "29": "train",
+        "30": "train",
+        "31": "train"
+      }
+    }
+  },
+  "loro_r03": {
+    "splits": {
+      "train": {
+        "total": 2858,
+        "by_rec": {
+          "r01": 1349,
+          "r04": 1509
+        },
+        "overflow_frames": 204,
+        "parked_frames": 6
+      },
+      "val": {
+        "total": 482,
+        "by_rec": {
+          "r01": 236,
+          "r04": 246
+        },
+        "overflow_frames": 30,
+        "parked_frames": 0
+      },
+      "test": {
+        "total": 264,
+        "by_rec": {
+          "r03": 264
+        },
+        "overflow_frames": 1,
+        "parked_frames": 0
+      }
+    },
+    "guard_band_dropped": 95,
+    "parked_dedup_dropped": 9,
+    "min_cross_split_rec_idx_gap": 6,
+    "block_assign": {
+      "r01": {
+        "0": "train",
+        "1": "train",
+        "2": "train",
+        "3": "train",
+        "4": "val",
+        "5": "train",
+        "6": "train",
+        "7": "train",
+        "8": "train",
+        "9": "train",
+        "10": "train",
+        "11": "train",
+        "12": "train",
+        "13": "val",
+        "14": "train",
+        "15": "train",
+        "16": "train",
+        "17": "val",
+        "18": "train",
+        "19": "train",
+        "20": "val",
+        "21": "train",
+        "22": "train",
+        "23": "val",
+        "24": "train",
+        "25": "train",
+        "26": "train",
+        "27": "train",
+        "28": "train",
+        "29": "train"
+      },
+      "r04": {
+        "0": "train",
+        "1": "train",
+        "2": "train",
+        "3": "train",
+        "4": "train",
+        "5": "val",
+        "6": "train",
+        "7": "train",
+        "8": "val",
+        "9": "train",
+        "10": "train",
+        "11": "train",
+        "12": "train",
+        "13": "train",
+        "14": "train",
+        "15": "val",
+        "16": "train",
+        "17": "train",
+        "18": "train",
+        "19": "train",
+        "20": "train",
+        "21": "train",
+        "22": "train",
+        "23": "val",
+        "24": "train",
+        "25": "train",
+        "26": "train",
+        "27": "train",
+        "28": "train",
+        "29": "val",
+        "30": "train",
+        "31": "train"
+      }
+    }
+  }
+}

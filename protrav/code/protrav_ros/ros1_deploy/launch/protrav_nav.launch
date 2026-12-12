@@ -1,0 +1,19 @@
+<launch>
+  <arg name="bundle_dir" default="$(find protrav_ros)/phase3_orin_bundle" />
+  <arg name="backend" default="trt" />
+  <arg name="mode" default="copula_cvar" />
+  <arg name="num_samples" default="16" />
+
+  <node pkg="protrav_ros" type="protrav_ros1_node.py" name="protrav_ros1_node" output="screen">
+    <param name="bundle_dir" value="$(arg bundle_dir)" />
+    <param name="backend" value="$(arg backend)" />
+    <param name="mode" value="$(arg mode)" />
+    <param name="num_samples" value="$(arg num_samples)" />
+    <param name="base_frame" value="base_footprint" />
+  </node>
+
+  <node pkg="move_base" type="move_base" name="move_base" output="screen">
+    <param name="base_local_planner" value="teb_local_planner/TebLocalPlannerROS" />
+    <rosparam file="$(find protrav_ros)/config/move_base_protrav.yaml" command="load" />
+  </node>
+</launch>

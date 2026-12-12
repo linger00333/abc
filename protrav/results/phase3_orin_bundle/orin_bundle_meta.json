@@ -1,0 +1,27 @@
+{
+  "model_name": "EF-Elev-ROS (e6_ef_elev_s307)",
+  "torchscript_name": "protrav_ef_elev_256x640_ts.pt",
+  "trt_engine_name": "protrav_ef_elev_fp16.engine",
+  "img_in_hw": [
+    256,
+    640
+  ],
+  "crop_v_min": 224,
+  "H_bev": 96,
+  "W_bev": 60,
+  "res_m": 0.03,
+  "num_bins": 80,
+  "elev_min_cm": -20.0,
+  "cla_res_cm": 0.5,
+  "T_scalar": 1.038536787033081,
+  "ell_z_cells": 2.5179000812241217,
+  "ell_x_cells": 6.251643527930501,
+  "p_ovf_thresh": 0.5,
+  "p_tail15_thresh_calibrated": 0.020870132371783257,
+  "p_tail15_thresh": null,
+  "h_clr_cm": 2.5,
+  "theta_max_deg": 15.0,
+  "r_max_cm": 1.2,
+  "cvar_alpha": 0.125,
+  "ucb_beta": 1.0
+}

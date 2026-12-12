@@ -1,0 +1,13 @@
+{
+  "torch_imported": false,
+  "numpy_copula_M16": {
+    "copula_sample_ms": 22.668176010483876,
+    "geom_risk_rosmap_ms": 7.022546982625499,
+    "total_cpu_ms": 29.74281201022677
+  },
+  "numpy_copula_M32": {
+    "copula_sample_ms": 40.35692900652066,
+    "geom_risk_rosmap_ms": 13.056963012786582,
+    "total_cpu_ms": 53.641745005734265
+  }
+}
