@@ -1,0 +1,203 @@
+--- /tmp/roscar_dataset.py.orig	2026-12-13 14:11:14.470302354 +0800
++++ /data/lixl/protrav_project/code/protrav_ros/roscar_dataset.py	2026-12-13 14:14:19.965344805 +0800
+@@ -28,7 +28,7 @@
+     return k_raw, t_opt_base
+ 
+ 
+-def build_roscar_proj_index(
++def _project_roscar_voxels_float(
+     k_img: np.ndarray,
+     t_opt_base: np.ndarray,
+     roi_x=(-0.90, 0.90),
+@@ -40,14 +40,9 @@
+     y_range_m: float = 0.20,
+     base_c_m: float = 0.178,
+     downscale: int = 4,
+-    feat_hw=(64, 160),
+     delta_cam: np.ndarray = None,
+ ):
+-    """Build RoadBEV gather indices [2, h_bev*w_bev*num_y] & validity mask on cropped/full feature map.
+-
+-    Grid order matches Elevation.forward(): (Z, X, Y) flattened, with Z from far->near, X left->right.
+-    RoadBEV body coords (x_right, y_down, z_fwd) convert to ROS base (z_fwd, -x_right, -y_down).
+-    """
++    """Compute floating-point feature-map coordinates uv [2, N] and camera depth zc [N]."""
+     gx = roi_x[0] + (np.arange(w_bev, dtype=np.float64) + 0.5) * res
+     gz = roi_z[1] - (np.arange(h_bev, dtype=np.float64) + 0.5) * res
+     grid_z, grid_x = np.meshgrid(gz, gx, indexing='ij')  # (h_bev, w_bev)
+@@ -76,6 +71,43 @@
+     uvz = k_feat @ cam
+     zc = cam[2]
+     uv = np.where(zc[None, :] > 1e-6, uvz[:2] / np.where(zc[None, :] > 1e-6, zc[None, :], 1.0), -9999.0)
++    return uv, zc
++
++
++def build_roscar_proj_index(
++    k_img: np.ndarray,
++    t_opt_base: np.ndarray,
++    roi_x=(-0.90, 0.90),
++    roi_z=(1.20, 4.08),
++    res: float = 0.03,
++    h_bev: int = 96,
++    w_bev: int = 60,
++    num_y: int = 40,
++    y_range_m: float = 0.20,
++    base_c_m: float = 0.178,
++    downscale: int = 4,
++    feat_hw=(64, 160),
++    delta_cam: np.ndarray = None,
++):
++    """Build RoadBEV gather indices [2, h_bev*w_bev*num_y] & validity mask on cropped/full feature map.
++
++    Grid order matches Elevation.forward(): (Z, X, Y) flattened, with Z from far->near, X left->right.
++    RoadBEV body coords (x_right, y_down, z_fwd) convert to ROS base (z_fwd, -x_right, -y_down).
++    """
++    uv, zc = _project_roscar_voxels_float(
++        k_img=k_img,
++        t_opt_base=t_opt_base,
++        roi_x=roi_x,
++        roi_z=roi_z,
++        res=res,
++        h_bev=h_bev,
++        w_bev=w_bev,
++        num_y=num_y,
++        y_range_m=y_range_m,
++        base_c_m=base_c_m,
++        downscale=downscale,
++        delta_cam=delta_cam,
++    )
+ 
+     fh, fw = int(feat_hw[0]), int(feat_hw[1])
+     u_idx = np.floor(uv[0]).astype(np.int64)
+@@ -180,14 +212,18 @@
+         crop_v_min: int = None,
+         perturb=None,
+         fx_override: float = None,
++        aug_proj: str = 'static',
+     ):
++        if aug_proj not in ('static', 'consistent'):
++            raise ValueError(f'Unsupported aug_proj={aug_proj}; expected static or consistent')
+         self.cfg = cfg
+         self.data_root = Path(cfg['paths']['data_root'])
+         self.gt_root = Path(cfg['paths']['gt_root'])
+         self.augment = bool(augment)
+         self.seed = int(seed)
+         self.epoch = 0
+-        self.perturb = perturb  # None or (axis, deg)
++        self.perturb = perturb  # None, (axis, deg), or ('joint', pitch_deg, roll_deg)
++        self.aug_proj = str(aug_proj)
+ 
+         with open(split_csv, 'r', newline='', encoding='utf-8') as f:
+             self.rows = list(csv.DictReader(f))
+@@ -210,20 +246,21 @@
+ 
+         bev = cfg['bev']
+         head = cfg['elevation_head']
+-        self.proj_index, self.proj_valid = build_roscar_proj_index(
+-            k_img=self.k_img,
+-            t_opt_base=self.t_opt_base,
+-            roi_x=tuple(float(v) for v in bev['roi_x']),
+-            roi_z=tuple(float(v) for v in bev['roi_z']),
+-            res=float(bev['res']),
+-            h_bev=int(bev['H_bev']),
+-            w_bev=int(bev['W_bev']),
+-            num_y=int(bev['num_y']),
+-            y_range_m=float(head['elev_max_cm']) / 100.0,
+-            base_c_m=float(bev['base_c_m']),
+-            downscale=4,
+-            feat_hw=self.feat_hw,
+-        )
++        self._proj_kwargs = {
++            'k_img': self.k_img,
++            't_opt_base': self.t_opt_base,
++            'roi_x': tuple(float(v) for v in bev['roi_x']),
++            'roi_z': tuple(float(v) for v in bev['roi_z']),
++            'res': float(bev['res']),
++            'h_bev': int(bev['H_bev']),
++            'w_bev': int(bev['W_bev']),
++            'num_y': int(bev['num_y']),
++            'y_range_m': float(head['elev_max_cm']) / 100.0,
++            'base_c_m': float(bev['base_c_m']),
++            'downscale': 4,
++            'feat_hw': self.feat_hw,
++        }
++        self.proj_index, self.proj_valid = build_roscar_proj_index(**self._proj_kwargs)
+ 
+     def __len__(self):
+         return len(self.rows)
+@@ -245,10 +282,16 @@
+             vis_mask_full = d['vis_mask_full'].astype(bool).copy()
+ 
+         delta_cam = np.eye(3, dtype=np.float64)
++        proj_index, proj_valid = self.proj_index, self.proj_valid
+         if self.perturb is not None:
+-            axis, deg = self.perturb
+-            if float(deg) != 0.0:
+-                delta_cam = axis_rotation(axis, float(deg))
++            if len(self.perturb) == 3 and self.perturb[0] == 'joint':
++                _, pitch_deg, roll_deg = self.perturb
++                if float(pitch_deg) != 0.0 or float(roll_deg) != 0.0:
++                    delta_cam = axis_rotation('roll', float(roll_deg)) @ axis_rotation('pitch', float(pitch_deg))
++            else:
++                axis, deg = self.perturb
++                if float(deg) != 0.0:
++                    delta_cam = axis_rotation(axis, float(deg))
+             img_in, vis_mask = warp_roscar_image_and_vis(
+                 raw_rgb,
+                 self.k_raw,
+@@ -260,6 +303,8 @@
+                 delta_cam,
+                 crop_v_min=self.crop_v_min,
+             )
++            # Test-time attitude perturbations are unknown to the deployed model, so projection stays static.
++            assert proj_index is self.proj_index and proj_valid is self.proj_valid
+         elif self.augment:
+             tr_cfg = self.cfg['train_ef']
+             s_hash = int(hashlib.sha256(f'{self.seed}:{self.epoch}:{sid}'.encode()).hexdigest()[:16], 16)
+@@ -279,6 +324,8 @@
+                     delta_cam,
+                     crop_v_min=self.crop_v_min,
+                 )
++                if self.aug_proj == 'consistent':
++                    proj_index, proj_valid = build_roscar_proj_index(delta_cam=delta_cam, **self._proj_kwargs)
+             else:
+                 img_in = raw_rgb[self.crop_v_min :, :].copy()
+                 vis_mask = vis_mask_crop if self.crop_v_min == 224 else vis_mask_full
+@@ -301,8 +348,8 @@
+             'sup_mask': to_torch(sup_mask, dtype=torch.bool),
+             'inrange_mask': to_torch(inrange_mask, dtype=torch.bool),
+             'overflow_mask': to_torch(overflow_mask, dtype=torch.bool),
+-            'proj_index': self.proj_index,
+-            'proj_valid': self.proj_valid,
++            'proj_index': proj_index,
++            'proj_valid': proj_valid,
+             'sample_id': sid,
+             'rec_short': row['rec_short'],
+         }
+--- /tmp/train_roscar.py.orig	2026-12-13 14:11:14.471302340 +0800
++++ /data/lixl/protrav_project/code/protrav_ros/train_roscar.py	2026-12-13 14:14:20.823338326 +0800
+@@ -99,6 +99,7 @@
+     ap.add_argument('--sampler-max-px', type=int, default=None)
+     ap.add_argument('--scheduler', choices=['constant', 'cosine', 'onecycle'], default=None)
+     ap.add_argument('--weight-decay', type=float, default=None)
++    ap.add_argument('--rb-aug-proj', choices=['static', 'consistent'], default='static')
+     args = ap.parse_args()
+ 
+     cfg = yaml.safe_load((PKG_ROOT / 'configs/roscar_ef_elev.yaml').read_text(encoding='utf-8'))
+@@ -132,7 +133,7 @@
+     splits_dir = Path(cfg['paths']['splits_dir'])
+     train_csv = splits_dir / f'{args.split}_train.csv'
+     val_csv = splits_dir / f'{args.split}_val.csv'
+-    train_ds = RosCarDataset(str(train_csv), cfg, augment=True, seed=args.seed)
++    train_ds = RosCarDataset(str(train_csv), cfg, augment=True, seed=args.seed, aug_proj=args.rb_aug_proj)
+     val_ds = RosCarDataset(str(val_csv), cfg, augment=False, seed=args.seed)
+ 
+     tr_cfg = cfg['train_ef'] if args.method == 'ef_elev' else cfg['train_roadbev']
+@@ -220,6 +221,7 @@
+         'init_data1': args.init_data1,
+         'strict_mask_only': bool(args.strict_mask_only),
+         'full_res': bool(args.full_res),
++        'rb_aug_proj': args.rb_aug_proj,
+         'train_frames': len(train_ds),
+         'val_frames': len(val_ds),
+         'precision': 'FP32',

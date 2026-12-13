@@ -1,0 +1,28 @@
+test_01_pit_and_spatial_correlation_recovery (test_phase3.TestPhase3Propagation) ... ok
+test_02_copula_sampler_marginals_and_correlation (test_phase3.TestPhase3Propagation) ... ok
+test_03_traversability_geometry_exactness_and_gt_mask (test_phase3.TestPhase3Propagation) ... ok
+test_04_propagation_ordering_and_copula_vs_indep (test_phase3.TestPhase3Propagation) ... ok
+test_05_numpy_traversability_parity_with_pytorch (test_phase3.TestPhase3Propagation) ... ok
+test_06_rolling_map_fusion_and_ros_messages (test_phase3.TestPhase3Propagation) ... ok
+test_07_mppi_synthetic_obstacle_avoidance (test_phase3.TestPhase3Propagation) ... ok
+test_01_overflow_loss_inclusion_exclusion (test_protrav_ros.TestProTravROS) ... ok
+test_02_ef_elev_forward_backward_and_chunk_parity (test_protrav_ros.TestProTravROS) ... ok
+test_03_roadbev_raw_logits_wrapper (test_protrav_ros.TestProTravROS) ... ok
+test_04_uncertainty_temperature_recovery_and_metrics (test_protrav_ros.TestProTravROS) ... ok
+test_05_ros1_occupancy_and_gridmap_mapping (test_protrav_ros.TestProTravROS) ... ok
+test_06_stageB_transfer_strict_and_export (test_protrav_ros.TestProTravROS) ... /home/lixl/miniconda3/envs/mamba/lib/python3.10/site-packages/torch/nn/functional.py:6203: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  embed_dim == embed_dim_to_check
+/home/lixl/miniconda3/envs/mamba/lib/python3.10/site-packages/torch/nn/functional.py:6211: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  head_dim * num_heads == embed_dim
+/home/lixl/miniconda3/envs/mamba/lib/python3.10/site-packages/torch/nn/functional.py:6220: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  key.shape == value.shape
+/home/lixl/miniconda3/envs/mamba/lib/python3.10/site-packages/torch/nn/functional.py:2785: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if size_prods == 1:
+ok
+test_proj_consistency (test_r550_v2.TestR550V2) ... ok
+test_traversability_v2_pred_and_gt_masked (test_r550_v2.TestR550V2) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 20.617s
+
+OK

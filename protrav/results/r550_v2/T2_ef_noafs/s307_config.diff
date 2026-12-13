@@ -1,0 +1,29 @@
+--- /data/lixl/protrav_project/runs/e6_ef_elev_s307/run_config.json	2026-12-11 01:44:34.632080517 +0800
++++ /data/lixl/protrav_project/runs/e7_ef_elev_no_afs_s307/run_config.json	2026-12-11 11:43:22.724100193 +0800
+@@ -2,10 +2,16 @@
+   "method": "ef_elev",
+   "seed": 307,
+   "split": "block60",
++  "scheduler": "constant",
++  "weight_decay": 0.0001,
++  "no_afs": true,
++  "init_data1": null,
++  "strict_mask_only": false,
++  "full_res": false,
+   "train_frames": 2466,
+   "val_frames": 542,
+   "precision": "FP32",
+-  "num_params": 5318434,
++  "num_params": 5254130,
+   "config": {
+     "paths": {
+       "data_root": "/data/lixl/roscar_dataset_20261207",
+@@ -104,7 +110,7 @@
+         80
+       ],
+       "use_self_attn": true,
+-      "use_afs": true,
++      "use_afs": false,
+       "sampler_heads": 4,
+       "sampler_points": 4,
+       "sampler_max_px": 16,

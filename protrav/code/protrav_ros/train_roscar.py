@@ -99,6 +99,7 @@ def main():
     ap.add_argument('--sampler-max-px', type=int, default=None)
     ap.add_argument('--scheduler', choices=['constant', 'cosine', 'onecycle'], default=None)
     ap.add_argument('--weight-decay', type=float, default=None)
+    ap.add_argument('--rb-aug-proj', choices=['static', 'consistent'], default='static')
     args = ap.parse_args()
 
     cfg = yaml.safe_load((PKG_ROOT / 'configs/roscar_ef_elev.yaml').read_text(encoding='utf-8'))
@@ -132,7 +133,7 @@ def main():
     splits_dir = Path(cfg['paths']['splits_dir'])
     train_csv = splits_dir / f'{args.split}_train.csv'
     val_csv = splits_dir / f'{args.split}_val.csv'
-    train_ds = RosCarDataset(str(train_csv), cfg, augment=True, seed=args.seed)
+    train_ds = RosCarDataset(str(train_csv), cfg, augment=True, seed=args.seed, aug_proj=args.rb_aug_proj)
     val_ds = RosCarDataset(str(val_csv), cfg, augment=False, seed=args.seed)
 
     tr_cfg = cfg['train_ef'] if args.method == 'ef_elev' else cfg['train_roadbev']
@@ -220,6 +221,7 @@ def main():
         'init_data1': args.init_data1,
         'strict_mask_only': bool(args.strict_mask_only),
         'full_res': bool(args.full_res),
+        'rb_aug_proj': args.rb_aug_proj,
         'train_frames': len(train_ds),
         'val_frames': len(val_ds),
         'precision': 'FP32',

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "method": "roadbev_mono",
+  "seed": 307,
+  "batches": 2,
+  "losses": [
+    5.17690896987915,
+    4.960803508758545
+  ],
+  "grad_norm": 3.5745253562927246,
+  "params_changed": 398,
+  "peak_vram_gb": 15.34889268875122,
+  "val_smoke_mae": 2.013571198339789
+}
