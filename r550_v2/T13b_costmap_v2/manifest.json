@@ -1,0 +1,33 @@
+{
+  "script_sha256": "fcbe36f73a51674f80cd91285707eb53b4d6e8b79aca004ebf51b3cb9c59c140",
+  "t13_module_sha256": "f2f2cd14370f147cb9c626f584865b27bda440fb86f0cd82c833df88c068581c",
+  "spec_sha256": "989f9fca062933c7635328c6ba9837ee8f7cf49f4596c43bd1bd2a82144b2e3e",
+  "per_frame_sha256": "879222812bd66a42ea1447839be9a2f237ec0de0b9ad96289b5e44efca717832",
+  "seed": 1101,
+  "planner_check": {
+    "oracle": {
+      "ok": true,
+      "lethal_hit": 0.0,
+      "goal_reach": 1.0,
+      "mean_gt_cost": 0.05887019634246826
+    },
+    "rb_dr": {
+      "ok": true,
+      "lethal_hit": 0.0,
+      "goal_reach": 1.0,
+      "mean_gt_cost": 0.10874408483505249
+    },
+    "ef": {
+      "ok": true,
+      "lethal_hit": 0.0,
+      "goal_reach": 1.0,
+      "mean_gt_cost": 0.08205091953277588
+    }
+  },
+  "oracle_feasible_frames": 406,
+  "counts": {
+    "C2": 60,
+    "F2": 12
+  },
+  "elapsed_s": 56.7
+}

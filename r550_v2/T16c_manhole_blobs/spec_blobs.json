@@ -1,0 +1,17 @@
+{
+  "id": "T16c_manhole_blobs",
+  "written": "2026-12-14, before the script exists and before any blob is computed",
+  "purpose": "Extract candidate manhole-cover bodies inside user-labelled manhole regions M1 (r04_S07) and M2 (r04_S08) for user confirmation. GT-only labelling aid, not an evaluation.",
+  "inputs_allowed": ["T16_struct_candidates/instances.npz and world_maps.npz (r04 grid origin, 5 cm)", "T16_struct_candidates/labels_user_20261214.csv", "block60 val+test r04 GT npz, odometry, camera images (display)"],
+  "inputs_forbidden": ["any model prediction or checkpoint", "train-split frames"],
+  "region": "for M1 and M2: bounding box of the instance's world cells, dilated by 1.0 m on each side",
+  "frames": "r04 val+test frames with is_parked == 0 and pose available whose BEV cells touch the region",
+  "per_frame_height": "eval mask m = valid & vis & ~overflow; ground = nan-median of gt over a 51 x 51 BEV-cell window (1.53 m) using cells in m, defined where >= 30% of the window is in m; height H_f = gt - ground on m",
+  "world_height": "H_w = mean over frames of the per-frame mean H_f in each 5 cm world cell (same grid as T16 r04); cell valid if >= 4 frames",
+  "blob": "8-connected components of valid cells with H_w >= 2.0 cm inside the region",
+  "blob_filter": "area 0.12 to 1.5 m^2; PCA extent ratio (major/minor) <= 2.5; fill = area / (pi/4 * major * minor) >= 0.5",
+  "blob_order": "by mean H_w descending; at most 15 shown per region, all listed in CSV",
+  "visible_frames": "frames where >= 50% of the blob's world cells are hit by BEV cells in m",
+  "sheet": "per region: overview of H_w with numbered blob outlines and robot path; per blob up to 3 visible frames (largest, median and smallest blob-centre z) shown as full camera images with the convex hull of the projected blob cells outlined and numbered",
+  "changes": "any rule change after seeing outputs is a new version (new spec file and output dir); this version is kept"
+}

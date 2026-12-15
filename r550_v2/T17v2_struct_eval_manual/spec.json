@@ -1,0 +1,70 @@
+{
+ "id": "T17v2_struct_eval_manual",
+ "written": "2026-12-14, before the evaluation script exists and before any model prediction is computed on these masks",
+ "status": "spec only; script, speed test and inference NOT executed",
+ "supersedes": "results/r550_v2/T17_struct_eval/spec.json (sha256 b814ba05...), never executed. Only the structure source and frame handling change; metric, models and decision rules are kept from v1.",
+ "question": "On human-confirmed real road structures, how much of the GT height difference do EF-Elev and RoadBEV+Aug recover? Distinguishes: EF-specific structural deficit (R_A), monocular/data limit for both (R_B), or the low T15 relief scores being driven by GT noise (R_C).",
+ "prior_exposure_disclosure": [
+  "Kept from v1: r04_001497 (a BUMP1 frame) bump contrast was reported in the T15 handoff (GT 2.89 cm; RB+Aug s1101 best 1.26; EF best 0.00-0.10 cm); r04_001494-001501 and r01_001031/033 were viewed in T14/T15 figures with predictions.",
+  "T15 pooled relief transfer ratios on val are known (EF best 0.003-0.008, RB+Aug s1101 best 0.036).",
+  "The user drew all outlines on GT relief maps and camera images only; no predictions were shown in the labelling pages.",
+  "GT-only diagnostics of every T16f mask (GT contrast, best shift, leave-one-out IoU) were computed and viewed before this spec; no prediction on BUMP2, BUMP3, MH1, MH4 or POLE1 masks has been computed."
+ ],
+ "structure_source": {
+  "masks": "results/r550_v2/T16f_label_propagation/masks.npz (keys STRUCT__frame, 96x60 bool), frames listed in frames.csv of the same dir",
+  "origin": "user outlines (T16e2 corrected, 13 outlines) propagated by odometry under the T16f rules (params.json there)",
+  "structures": {
+   "BUMP1": {"role": "decision", "type": "speed_bump", "split": "test", "frames_in_T16f": 7, "v1_name": "B1"},
+   "BUMP2": {"role": "decision", "type": "speed_bump", "split": "val", "frames_in_T16f": 18, "v1_name": "B2"},
+   "BUMP3": {"role": "decision", "type": "speed_bump", "split": "val", "frames_in_T16f": 35, "v1_name": "B3"},
+   "MH1": {"role": "descriptive", "type": "manhole", "split": "test", "frames_in_T16f": 33},
+   "MH4": {"role": "descriptive", "type": "manhole", "split": "test", "frames_in_T16f": 14},
+   "POLE1": {"role": "descriptive", "type": "depression (pit)", "split": "val", "frames_in_T16f": 18, "note": "GT about 6 cm below surroundings; contrasts are negative, recovery = c_pred / c_gt is still the ratio"}
+  },
+  "excluded": {"MH2": "user decision 2026-12-14: delete. T16f propagation unreliable (10 of 12 frames GT contrast < 1 cm, best shift at the +-0.15 m search limit); the user suspects poor GT accumulation there. Its masks are still excluded from other structures' flanks."}
+ },
+ "note_val": "BUMP2, BUMP3 and POLE1 are in the validation split, which was used to select best.ckpt (not for training).",
+ "frames": {
+  "candidates": "all frames of the structure in T16f frames.csv",
+  "stationary_dedup": "within a structure, frames ordered by rec_idx; a frame whose T16f polygon differs from that of the previously kept frame by < 0.02 m (max vertex displacement) is a stationary duplicate and dropped; within such a run the user-labelled frame is kept instead of the first if present. Counted and listed.",
+  "min_cells": "frame used only if |S| >= 10 and |F| >= 20 (as v1); excluded frames counted",
+  "gt_contrast_gate": "frames with c_gt < 1.0 cm excluded (for POLE1: c_gt > -1.0 cm excluded), as v1; this gate uses GT only; excluded frames counted"
+ },
+ "masks_per_frame": {
+  "m": "valid & vis & ~overflow (same as T15 / v1)",
+  "S": "T16f mask AND m",
+  "F": "flank: cells in m whose Euclidean distance to the T16f mask is in (0.15, 0.45] m, excluding cells inside any other T16f mask of the same frame (MH2 included)"
+ },
+ "quantities": {
+  "c_gt": "mean(GT on S) - mean(GT on F)",
+  "c_pred": "mean(pred on S) - mean(pred on F)",
+  "recovery": "c_pred / c_gt",
+  "secondary": ["max predicted step_fp on S (locked traversability_v21, pred p_ovf = p_first_bin + p_last_bin) vs max GT step_fp on S (as v1)", "MAE on S and on F"]
+ },
+ "range_strata": "per frame, mean z of S cells: near <= 2.5 m, far > 2.5 m; per-structure medians reported per stratum (descriptive); decision rules use all kept frames",
+ "aggregation": "per structure x model x seed x checkpoint x decoding: median recovery over kept frames; per model: mean of the three per-seed medians, per-seed values listed (as v1)",
+ "sensitivity_analysis": "the same rules evaluated on user-labelled frames only (BUMP1 3, BUMP2 1, BUMP3 3 frames, subject to the same gates). If primary and sensitivity outcomes differ, both are reported and no architecture decision is drawn.",
+ "models": {
+  "EF": "runs/e6_ef_elev_s{307,1101,2202}",
+  "RB+Aug": "runs/e6v2_roadbev_mono_dr_s{307,1101,2202}",
+  "checkpoints": "best.ckpt (primary) and latest.ckpt epoch 30 (secondary)",
+  "decoding": "expectation (primary), mode (secondary), T = 1",
+  "loading": "as T15: mamba env, run_config.json, strict=True, RosCarDataset(augment=False) with configs/roscar_ef_elev.yaml"
+ },
+ "decision_rules": {
+  "scope": "speed bumps BUMP1-BUMP3; primary = best.ckpt + expectation decoding, all kept frames; latest.ckpt and mode decoding reported as secondary; MH1, MH4, POLE1 descriptive only",
+  "R_A_EF_structural_deficit": "in >= 2 of 3 bumps: EF recovery < 0.25 AND RB+Aug recovery >= 0.25 AND RB+Aug >= 2 x EF",
+  "R_B_both_fail": "in >= 2 of 3 bumps: EF < 0.25 AND RB+Aug < 0.25",
+  "R_C_both_recover": "in >= 2 of 3 bumps: EF >= 0.5 AND RB+Aug >= 0.5",
+  "otherwise": "mixed / inconclusive",
+  "limits": "n = 3 bumps, no significance test; propagated masks carry about 0.1-0.3 m position error (T16f leave-one-out), which lowers c_gt and can bias recovery if predictions are spatially offset or blurred; diagnostic, not a paper claim by itself"
+ },
+ "next_action_mapping": {
+  "R_A": "worth trying an EF architecture change (height hypotheses in queries or finer image features), evaluated with this same metric",
+  "R_B": "data or monocular-resolution limit; an architecture change alone is unlikely to help",
+  "R_C": "the T15 relief metric is dominated by GT noise; use structure metrics in the paper",
+  "mixed": "report per structure; no architecture decision from this probe"
+ },
+ "outputs_planned": "results/r550_v2/T17v2_struct_eval_manual/: per_frame.csv, per_structure.csv, rules.json, run.log; script code/protrav_ros/t17v2_struct_eval.py (not yet written)",
+ "resources_planned": "GPU1, mamba env; about 125 frames x 12 checkpoints (before dedup); speed test with one checkpoint first; estimated < 5 min"
+}

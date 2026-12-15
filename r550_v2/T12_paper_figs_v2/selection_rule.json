@@ -1,0 +1,7 @@
+{
+  "condition": "joint_p-5_r-5",
+  "why_condition": "fixed a priori: nose-down pitch (paper Fig.1 case) with same-sign roll at the largest magnitude; chosen before reading any per-frame result.",
+  "seed_rule": "for each model separately, the seed whose frame-mean test MAE at the condition is the median of 3 seeds",
+  "frame_rule": "one frame per recording (r01, r03, r04) among frames with n_cells >= 2000; d = MAE_EF - MAE_RoadBEV+Aug (selected seeds, T3 per_frame.csv); pick the frame whose d is the median within the recording (lower median if even). Shows a typical case, not the best case.",
+  "display": "GT masked to valid in-range cells; predictions shown full; error = GT - prediction on in-range cells; red solid = true ROI under the perturbation, white dashed = static-calibration footprint."
+}

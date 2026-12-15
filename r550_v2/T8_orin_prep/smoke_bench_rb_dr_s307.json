@@ -1,0 +1,34 @@
+{
+  "model_tag": "rb_dr_s307",
+  "n_ref_frames": 100,
+  "latency": {
+    "warmup": 10,
+    "iters": 20,
+    "mean_ms": 70.20978779764846,
+    "p50_ms": 66.21414500114042,
+    "p95_ms": 95.77460188011173,
+    "p99_ms": 103.03370996203738,
+    "hz": 14.243028377782577,
+    "max_rss_mb": 1059.2109375
+  },
+  "parity_vs_a100_fp32": {
+    "delta_mu_p50_cm": 0.0,
+    "delta_mu_p99_cm": 0.0,
+    "delta_mu_max_cm": 0.0,
+    "delta_sigma_p50_cm": 0.0,
+    "delta_sigma_p99_cm": 0.0,
+    "delta_sigma_max_cm": 0.0,
+    "mae_a100_fp32_cm": 1.6902814203500747,
+    "mae_device_cm": 1.6902814203500747,
+    "delta_mae_cm": 0.0,
+    "risk_class_agreement_pct": 100.0,
+    "gates_passed": {
+      "delta_mu_p99_le_0p10": true,
+      "delta_sigma_p99_le_0p10": true,
+      "delta_mae_le_0p01": true,
+      "risk_class_ge_99p5": true
+    }
+  },
+  "backend": "torchscript",
+  "model_path": "/data/lixl/protrav_project/results/r550_v2/T8_orin_prep/protrav_rb_dr_s307_256x640_ts.pt"
+}

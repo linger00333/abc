@@ -1,0 +1,26 @@
+{
+  "id": "T11-E2 geometric misalignment budget",
+  "date": "2026-12-13",
+  "authorized_by_user": "E2 + E1 + E4 (reply 2026-12-13)",
+  "purpose": "Quantify, from calibration geometry alone, how far static-projection sampling is displaced under each synthetic attitude perturbation relative to the +-1 deg training augmentation, and use it to predict in which conditions EF-Elev should beat the geometry-consistent RoadBEV baseline (rb_dr).",
+  "script": "code/protrav_ros/t11_e2_misalign_budget.py (CPU, numpy only; reads calibration json only)",
+  "inputs": "gt_preview/calibration_planb_v5/best_calibration.json; ROI x[-0.9,0.9] z[1.2,4.08] 3 cm; nominal flat road y_down=0.178 m; raw 480x640, crop rows 224-480",
+  "conditions": "the 32 perturbed conditions of eval_roscar_v2.build_all_conditions (rot_pitch/rot_roll +-1,2,3,5; joint 16) plus clean; e13 excluded (no geometry change)",
+  "quantities": {
+    "d(p)": "horizontal distance between BEV cell p and the road point actually seen at its static pixel in the warped image (inf if above horizon or reflect-border)",
+    "E(p)": "max d(p) over the +-1 deg pitch x roll augmentation square, 9x9 grid, delta = R_roll @ R_pitch",
+    "exceed(p)": "d(p) > E(p), or eval-visible cell without static feature",
+    "F": "fraction of eval-visible cells (flat-plane approximation of roscar_dataset vis rule) with exceed"
+  },
+  "prediction_rule_fixed_before_any_val_result": "predicted_EF_advantage(cond) = F(cond) >= 0.5",
+  "validation_check (run by t11_e1e2_val_decision.py on E1 val outputs)": {
+    "observed": "seed-averaged per-frame val MAE difference ef - rb_dr for that single condition (frames finite for both models in all seeds)",
+    "hit": "predicted advantage and observed < 0, or predicted no-advantage and observed >= 0",
+    "primary_pass": "hit rate over the 32 perturbed conditions >= 0.80",
+    "secondary_pass": "Spearman rho(F, ef - rb_dr) <= -0.5",
+    "descriptive": "same correlation against ef - rb_static"
+  },
+  "test_policy": "No test evaluation in this step. The T3 test results were already seen when this hypothesis was formed, so any later comparison with T3 test numbers can only be descriptive, never confirmatory.",
+  "approximations_disclosed": "flat nominal road plane instead of per-frame plane; only the road-level voxel layer is analysed (RoadBEV samples 40 height layers); training envelope uses a 9x9 grid",
+  "write_policy": "new directory results/r550_v2/T11_E2_geometry/ only; run-once lock on budget.json"
+}

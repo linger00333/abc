@@ -1,0 +1,19 @@
+{
+  "created": "2026-12-14 03:10:28",
+  "script_sha256": "bd11b8c795e95b82d0888060ea5b41768ad0748e4cbe90d098b7631efa4b8825",
+  "config": {
+    "imu_src": "gyro",
+    "contact": "ls4",
+    "patch": "3x3 mean",
+    "wheel_positions": "ICP future knots"
+  },
+  "pass_rule": "val: r_pitch>=0.5 AND mae_pitch<=0.8*zero AND mae_pitch<plane_only",
+  "caveat": "val already inspected in gate_diag (odometry version); rule fixed a priori, no tuning",
+  "secondary": [
+    "9x9 patch",
+    "ICP attitude target",
+    "odom/ICP distance ratio",
+    "ICP vs IMU attitude",
+    "wheel z minus GT road height"
+  ]
+}

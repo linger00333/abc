@@ -1,0 +1,7 @@
+{
+  "n": 20,
+  "n_ok": 20,
+  "n_mask_equal": 20,
+  "max_abs_diff_cm": 0.0,
+  "note": "stored GT vs rerun of v12.run_v12_sample on 20 random train frames (seed 0)"
+}

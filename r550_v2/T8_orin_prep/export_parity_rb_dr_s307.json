@@ -1,0 +1,58 @@
+{
+  "model_tag": "rb_dr_s307",
+  "method": "roadbev_mono",
+  "run_dir": "",
+  "test_frames": 543,
+  "best_epoch": 11,
+  "best_val_MAE_cm": 0.7656196053107976,
+  "temperature": 1.0,
+  "input_hw": [
+    256,
+    640
+  ],
+  "eager_diff_logits": 0.0,
+  "eager_diff_mu": 0.0,
+  "torchscript_path": "/data/lixl/protrav_project/results/r550_v2/T8_orin_prep/protrav_rb_dr_s307_256x640_ts.pt",
+  "torchscript_size_bytes": 110772707,
+  "torchscript_sha256": "66270bd569bb5a020673cf0622393dfddc7bd61682b421a7192ca3dd3134ddd0",
+  "torchscript_diff_logits": 0.0,
+  "torchscript_diff_mu": 0.0,
+  "onnx": {
+    "onnx_exported": false,
+    "reason": "onnx package not installed in mamba env (kept unmodified due to mixed-NumPy ABI); TorchScript unrolled graph & FP16 parity verified instead."
+  },
+  "fp16_parity": {
+    "delta_mu_p50_cm": 0.0005083084106445312,
+    "delta_mu_p99_cm": 0.01225621104240432,
+    "delta_mu_max_cm": 0.0963132381439209,
+    "delta_sigma_p50_cm": 0.0006129741668701172,
+    "delta_sigma_p99_cm": 0.007487940788269087,
+    "delta_sigma_max_cm": 0.09018993377685547,
+    "mae_fp32_cm": 1.4929350024538584,
+    "mae_fp16_cm": 1.4929104405926956,
+    "delta_mae_cm": 2.4561861162730736e-05,
+    "risk_class_agreement_pct": 99.95556409473578,
+    "gates_passed": {
+      "delta_mu_p99_le_0p10": true,
+      "delta_sigma_p99_le_0p10": true,
+      "delta_mae_le_0p01": true,
+      "risk_class_ge_99p5": true
+    }
+  },
+  "benchmark_a100_b1": {
+    "fp32": {
+      "mean_ms": 39.71380943985423,
+      "p50_ms": 39.66357800527476,
+      "p95_ms": 39.93606518197339,
+      "hz": 25.180158088699095,
+      "peak_vram_gb": 0.42527151107788086
+    },
+    "fp16": {
+      "mean_ms": 10.65186844120035,
+      "p50_ms": 10.639822998200543,
+      "p95_ms": 10.726431409420911,
+      "hz": 93.88024321931175,
+      "peak_vram_gb": 0.4137134552001953
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "P1_AP_joint5": "NOT SUPPORTED",
+  "P2_degradation": "SUPPORTED",
+  "P1": {
+    "contrast": "AP[joint5] (P1)",
+    "ef": 9.984667804612545,
+    "rb_dr": 9.17674492275246,
+    "ef_minus_rb_dr": 0.807922881860085,
+    "ci95_low": -0.5845789592176961,
+    "ci95_high": 2.425416239658139,
+    "per_seed_diff": "0.38;1.01;1.04"
+  },
+  "P2": {
+    "contrast": "dAP clean->joint5 (P2)",
+    "ef": 4.423329489508404,
+    "rb_dr": 8.34298382995246,
+    "ef_minus_rb_dr": -3.9196543404440565,
+    "ci95_low": -9.581279126146478,
+    "ci95_high": -0.6071188329907389,
+    "per_seed_diff": "-2.32;-5.38;-4.06"
+  },
+  "prereg_sha256": "e5b1ea39e7f3a6704df84d7b84c50ceab8252d795bf0840c6d6c65c9f4151eff",
+  "script_sha256": "8865bd355525ba6a5410ab19c053c39e5d264e9ea36aa21db1bb217b7c20168f",
+  "traversability_v21_sha256": "dde5007e82621251bc98b34185a4720706880b15960242523230086d54336f7b",
+  "n_cells": 1738824,
+  "n_pos": 132696,
+  "elapsed_s": 24.1
+}

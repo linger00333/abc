@@ -1,0 +1,42 @@
+{
+  "task": "T19 GT-generation figure candidates (paper Fig. 5); illustration only, no quantitative claim",
+  "gt_version": "V12.2_LevelGuardClean (gt/roscar_v12)",
+  "selection_inputs": "split-CSV GT statistics and T16e corrected user structure labels; no model prediction is read",
+  "pool": [
+    "splits/block60_train.csv",
+    "splits/block60_val.csv",
+    "splits/block60_test.csv"
+  ],
+  "filters": {
+    "status": "ok",
+    "is_parked": 0,
+    "g4_ok": 1,
+    "icp_fit_min": 0.75,
+    "vis_cov_pct_min": 80.0,
+    "span_m_min": 2.0,
+    "overflow_cells": 0,
+    "obstacle_cells": 0
+  },
+  "group_S": "one frame per user-labelled structure in the T16e corrected labels (sorted by name): among its labelled frames passing the filters, highest vis_cov_pct (tie: lower rec_idx); if none pass, highest vis_cov_pct without filters, flagged filters_failed",
+  "group_R": "per rec_short (sorted): frames passing the filters with relief_span_cm <= 15 and more than 60 rec_idx away from every group-S frame of the same recording; sorted by relief_span_cm descending (tie: lower rec_idx); greedy pick of 2 frames at least 120 rec_idx apart",
+  "ids": "S01.. follow structure-name order; R01.. follow recording order",
+  "panels": {
+    "a": "camera frame at the anchor; ROI outline projected at road-plane height (v5 K and T_camera_optical_from_base, T_img_from_anchor from GT npz); rows above crop_v_min dimmed (not model input)",
+    "b": "aligned_pts (pts_body_v), random subsample <= 40000 (seed 0), colour = sweep start time minus anchor time; odometry positions of contributing sweeps; dashed = 3 cm GT grid; line = column shown in (c)",
+    "c": "points of one grid column, height above the chassis-anchored plane (plane_abc, signed perpendicular, cm); black steps = GT cells (evaluated cells only); dashed = plane",
+    "d": "gt_cm on valid cells, viridis, per-frame range from evaluated-cell p2..p98 (>= 4 cm span)",
+    "e": "categories: evaluated = valid & vis & ~overflow & ~obstacle; valid & ~vis; no LiDAR return; overflow or obstacle"
+  },
+  "strip_rule": "grid column with evaluated coverage >= 50% and the largest GT p95-p5 range along forward distance (GT only)",
+  "time_colour_check": "scans re-derived with gt_v12_core.unpack_single_scans_v12 (same arguments as run_v12_sample); scan count and ego-removed points must equal meta ct_diag and scan_ids must index the list, otherwise colour by sweep order and flag",
+  "sensor_path": "odometry pose (gt_base_ops.pose) at each contributing sweep start relative to the anchor pose; illustrative",
+  "diagnostic": "median |mean point height per evaluated cell - gt_cm| (GT uses a filtered lower-surface statistic, so a small positive gap is expected)",
+  "outputs": [
+    "spec.json",
+    "selection.csv",
+    "candidates.csv",
+    "fig5_<ID>_<sample>.pdf/.png",
+    "gallery_T19_gt_fig.pdf",
+    "run.log"
+  ]
+}

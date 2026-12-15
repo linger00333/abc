@@ -1,0 +1,120 @@
+{
+  "script_sha256": "331bc43f8668d0f6b463b9ce533839285110ddd372b69ae4e3ba0411888479e5",
+  "inputs": {
+    "/data/lixl/protrav_project/results/r550_v2/T12_platform_fig/inputs/r1_overview_crop.png": "af691762e88c3a274bedd0bcf4732a5a6b28cea86ef6ae2055199b630e37c891",
+    "/data/lixl/protrav_project/results/r550_v2/T12_platform_fig/inputs/r1_sensors_crop.png": "2ab6b1ce115e11cc5f6c8ebe5db5e5495e12a6ddfb0c505a86ec47509827f1ad"
+  },
+  "ann_a": [
+    [
+      "Independent\nsuspension",
+      [
+        585,
+        52
+      ],
+      [
+        [
+          527,
+          218
+        ]
+      ]
+    ],
+    [
+      "Pneumatic tires",
+      [
+        560,
+        488
+      ],
+      [
+        [
+          380,
+          420
+        ]
+      ]
+    ]
+  ],
+  "ann_b": [
+    [
+      "LiDAR\n(LSLiDAR C16)",
+      [
+        250,
+        75
+      ],
+      [
+        [
+          505,
+          185
+        ]
+      ]
+    ],
+    [
+      "Monocular camera\n(facing forward)",
+      [
+        1050,
+        70
+      ],
+      [
+        [
+          815,
+          200
+        ]
+      ]
+    ],
+    [
+      "4G DTU",
+      [
+        1165,
+        215
+      ],
+      [
+        [
+          955,
+          430
+        ]
+      ]
+    ],
+    [
+      "IMU (H30)",
+      [
+        520,
+        720
+      ],
+      [
+        [
+          612,
+          575
+        ]
+      ]
+    ],
+    [
+      "RTK receiver\n(G90)",
+      [
+        1010,
+        900
+      ],
+      [
+        [
+          870,
+          745
+        ]
+      ]
+    ],
+    [
+      "Dual GNSS antennas (A / B)",
+      [
+        640,
+        1000
+      ],
+      [
+        [
+          330,
+          560
+        ],
+        [
+          1075,
+          575
+        ]
+      ]
+    ]
+  ],
+  "note": "draft; photos taken indoors (office), crops by user-authorized local step; camera identity confirmed by user (black bar behind LiDAR, forward-facing); suspension arrow target estimated by eye"
+}

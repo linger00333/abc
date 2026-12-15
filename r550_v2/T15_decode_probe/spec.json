@@ -1,0 +1,48 @@
+{
+  "id": "T15_decode_probe",
+  "written": "2026-12-14, before the probe script exists and before any inference",
+  "purpose": "Find why EF-Elev predictions are over-smoothed (speed bump / paving edge flattened). Three candidate causes tested in one inference pass.",
+  "questions": {
+    "Q1_checkpoint_selection": "Checkpoints were selected by lowest val MAE, which stays at the flat-predictor level (0.820 cm) all training; EF checkpoints are from epochs 4/7/5 (s1101/s2202/s307), RoadBEV+Aug from 17/16/11. Does the epoch-30 checkpoint (latest.ckpt) recover relief?",
+    "Q2_decoding": "Does mode (argmax) or median decoding recover relief that the expectation (current) averages away?",
+    "Q3_structure": "If neither, does EF fail to reproduce relief even on frames it was trained on (capacity / view-transform limit)?"
+  },
+  "checkpoints": [
+    {"model": "ef", "run": "e6_ef_elev_s1101", "ckpt": ["best.ckpt", "latest.ckpt"]},
+    {"model": "ef", "run": "e6_ef_elev_s2202", "ckpt": ["best.ckpt", "latest.ckpt"]},
+    {"model": "ef", "run": "e6_ef_elev_s307", "ckpt": ["best.ckpt", "latest.ckpt"]},
+    {"model": "rb_dr", "run": "e6v2_roadbev_mono_dr_s1101", "ckpt": ["best.ckpt", "latest.ckpt"]}
+  ],
+  "loading": "model built from the run's own run_config.json (as eval_roscar_v2.load_run_model_and_cfg), weights from ckpt['model'], strict=True; epoch read from the checkpoint and logged",
+  "decodings": {
+    "mean": "sum_k p_k c_k (current; logits_to_moments, T = 1)",
+    "mode": "c_argmax",
+    "median": "bin centre where the ascending CDF first reaches 0.5"
+  },
+  "data": {
+    "val": "all frames of splits/block60_val.csv (542), clean condition, augment=False — decision set",
+    "train_subset": "300 frames of splits/block60_train.csv drawn with numpy default_rng(20261214).choice(sorted sample_ids, 300, replace=False); ids written to the output — capacity check",
+    "test_scenes": "qualitative only: r04_001494..r04_001501 that are in block60_test, r01_001031, r01_001033; profiles, decoded maps, entropy and float16 logits saved; no test-set statistics",
+    "full_test_set": "NOT evaluated in this probe; any paper claim needs a separate spec and a single run"
+  },
+  "masks": "eval mask = dataset inrange_mask (same as training validation); flat predictor = 0 cm on the same mask",
+  "metrics_per_checkpoint_and_decoding": {
+    "MAE": "per-frame MAE over the eval mask, averaged over frames (same aggregation as training val_MAE_cm); flat-predictor MAE reported alongside",
+    "relief": "relief = value minus 31x31-cell box mean over the eval mask (cells with box count >= 0.3*31*31); relief cells = |GT relief| > 1.5 cm",
+    "rho": "relief transfer ratio = sum(pred_relief * gt_relief) / sum(gt_relief^2) over relief cells pooled over frames (1 = full recovery, 0 = flat)",
+    "relief_MAE": "mean |pred - GT| over relief cells, pooled; flat predictor alongside",
+    "step_on_gt_lethal": "locked v2.1 operator (traversability_v21, unchanged): on cells with GT step_fp > 2.5 cm (plane_valid & eval_valid_mask), mean predicted step_fp and share of cells with predicted step > 1 cm; GT uses inrange_mask as valid and overflow_mask as overflow; pred p_ovf = p_first_bin + p_last_bin for all decodings"
+  },
+  "decision_rules": {
+    "R1_selection": "checkpoint selection is a major cause if rho(EF latest, mean) >= 2 * rho(EF best, mean) on val in >= 2 of 3 seeds",
+    "R2_decoding": "expectation decoding contributes if rho(EF best, mode) >= 2 * rho(EF best, mean) on val in >= 2 of 3 seeds",
+    "R3_structure": "structural limit suspected if neither R1 nor R2 holds and max over EF variants of rho on val < 0.5 * rho(RB+Aug best, mean); EF also fails capacity check if rho_train(EF latest, mean) < 0.5 * rho_train(RB+Aug latest, mean)",
+    "reporting": "all rules and all numbers reported whatever the outcome; rules are diagnostic, not paper claims; val MAE differences are not used to claim superiority"
+  },
+  "resources": {
+    "device": "GPU1 (shared; inference only, no training), batch 8, CPU for metrics",
+    "speed_test": "first run one checkpoint (EF s1101 best) on 64 val frames and record time; full run only if the projected total is <= 45 min, otherwise stop and report",
+    "disk": "decoded maps/statistics for val and train subset not stored per cell; scene frames store float16 logits (~1 MB/frame/checkpoint)"
+  },
+  "outputs": "results/r550_v2/T15_decode_probe/ only (new dir): spec.json, speedtest.json, metrics_val.csv, metrics_train.csv, rules.json, scene_maps.npz, train_subset_ids.txt, run.log; script code/protrav_ros/t15_decode_probe.py (new). No existing file is modified."
+}

@@ -1,0 +1,51 @@
+{
+  "task": "T19 v2: rendering revision of the GT-generation figure candidates (paper Fig. 5); illustration only, no quantitative claim",
+  "gt_version": "V12.2_LevelGuardClean (gt/roscar_v12)",
+  "selection_inputs": "split-CSV GT statistics and T16e corrected user structure labels; no model prediction is read",
+  "pool": [
+    "splits/block60_train.csv",
+    "splits/block60_val.csv",
+    "splits/block60_test.csv"
+  ],
+  "filters": {
+    "status": "ok",
+    "is_parked": 0,
+    "g4_ok": 1,
+    "icp_fit_min": 0.75,
+    "vis_cov_pct_min": 80.0,
+    "span_m_min": 2.0,
+    "overflow_cells": 0,
+    "obstacle_cells": 0
+  },
+  "group_S": "one frame per user-labelled structure in the T16e corrected labels (sorted by name): among its labelled frames passing the filters, highest vis_cov_pct (tie: lower rec_idx); if none pass, highest vis_cov_pct without filters, flagged filters_failed",
+  "group_R": "per rec_short (sorted): frames passing the filters with relief_span_cm <= 15 and more than 60 rec_idx away from every group-S frame of the same recording; sorted by relief_span_cm descending (tie: lower rec_idx); greedy pick of 2 frames at least 120 rec_idx apart",
+  "ids": "S01.. follow structure-name order; R01.. follow recording order",
+  "panels": {
+    "a": "camera frame at the anchor; ROI outline projected at road-plane height (v5 K and T_camera_optical_from_base, T_img_from_anchor from GT npz); rows above crop_v_min dimmed (not model input)",
+    "b": "aligned_pts (pts_body_v), random subsample <= 40000 of the other sweeps (seed 0) plus every point of the sweep at t; colour = earlier / later / at t; odometry positions of contributing sweeps; dashed = 3 cm GT grid; line = column shown in (c)",
+    "c": "points of one grid column, height above the chassis-anchored plane (plane_abc, signed perpendicular, cm), same colours as (b); black steps = GT cells (evaluated cells only); dashed = plane",
+    "d": "gt_cm on valid cells, viridis, per-frame range from evaluated-cell p2..p98 (>= 4 cm span)",
+    "e": "categories: evaluated = valid & vis & ~overflow & ~obstacle (green); valid & ~vis; no LiDAR return; overflow or obstacle"
+  },
+  "strip_rule": "grid column with |x| <= 0.6 m and evaluated coverage >= 50% (fallback: any column with coverage >= 50%) having the largest GT p95-p5 range along forward distance (GT only)",
+  "time_colour_check": "scans re-derived with gt_v12_core.unpack_single_scans_v12 (same arguments as run_v12_sample); scan count and ego-removed points must equal meta ct_diag and scan_ids must index the list, otherwise colour by sweep order and flag",
+  "sensor_path": "odometry pose (gt_base_ops.pose) at each contributing sweep start relative to the anchor pose; illustrative",
+  "diagnostic": "median |mean point height per evaluated cell - gt_cm| (GT uses a filtered lower-surface statistic, so a small positive gap is expected)",
+  "outputs": [
+    "spec.json",
+    "selection.csv",
+    "candidates.csv",
+    "fig5_<ID>_<sample>.pdf/.png",
+    "gallery_T19_gt_fig_v2.pdf",
+    "run.log"
+  ],
+  "derived_from": "code/protrav_ros/t19_gt_fig.py, imported unchanged for frame selection, filters and ROI projection; v1 output results/r550_v2/T19_gt_fig_run2",
+  "changes_vs_v1": [
+    "time colouring: diverging RdBu (near-white around t, invisible on a white background) replaced by three categories: earlier sweeps (blue), later sweeps (orange), the sweep at t (magenta, all of its points drawn on top); time colour bar removed",
+    "side-view column restricted to |x| <= 0.6 m (v1 rule picked ROI-edge columns for S02, S05, R05)",
+    "legends moved out of the data area (shared legend under panels b-c); ROI label added to panel a",
+    "evaluated cells drawn green in panel e so that blue is used only for earlier sweeps",
+    "panel b title gives the number of sweeps that contribute points (equals meta active_scans_v10 for all v1 frames)"
+  ],
+  "sweep_at_t": "m_anc returned by gt_v12_core.unpack_single_scans_v12 (index into the time-sorted scan list, same indexing as scan_ids)"
+}

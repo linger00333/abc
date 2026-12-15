@@ -1,0 +1,42 @@
+{
+  "split": "loro_r03",
+  "temperature_mode": "t1",
+  "temperatures": {
+    "ef_s307": 1.0,
+    "rb_static_s307": 1.0,
+    "rb_dr_s307": 1.0
+  },
+  "models": [
+    "ef",
+    "rb_static",
+    "rb_dr"
+  ],
+  "seeds": [
+    307
+  ],
+  "n_conditions": 9,
+  "per_frame_rows": 7128,
+  "summary_rows": 27,
+  "rmse_definition": "RMSE_cm matches UncertaintyAccumulator (frame-level RMSE averaged across valid frames); RMSE_pooled_cm pools squared error over all valid pixels.",
+  "runs": {
+    "ef_s307": {
+      "method": "ef_elev",
+      "use_afs": true,
+      "best_epoch": 22,
+      "val_MAE_cm": 1.5370320947598917
+    },
+    "rb_static_s307": {
+      "method": "roadbev_mono",
+      "use_afs": null,
+      "best_epoch": 10,
+      "val_MAE_cm": 1.4332761069912705
+    },
+    "rb_dr_s307": {
+      "method": "roadbev_mono",
+      "use_afs": null,
+      "best_epoch": 28,
+      "val_MAE_cm": 1.3985952886101343
+    }
+  },
+  "elapsed_s": 178.07
+}

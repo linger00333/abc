@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "method": "roadbev_mono",
+  "seed": 1101,
+  "split": "block60",
+  "epochs": 30,
+  "best_epoch": 17,
+  "best_val_MAE_cm": 0.7792030198148326,
+  "best_ckpt_sha256": "322ebd13e3539c1271774495b341210dce5ead9d773545eed8a9c04b3b674f22",
+  "elapsed_s": 3426.8
+}

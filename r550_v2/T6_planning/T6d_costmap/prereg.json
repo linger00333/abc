@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "purpose": "Planner-free evaluation of predicted hazard maps; tests whether EF-Elev hazard maps are better / more robust to attitude perturbation than RoadBEV+Aug (rb_dr).",
+  "fixed_unchanged": "v2.1 operator sha dde5007e... for both GT and prediction; T=1 prediction caches from T3 (joint5 regenerated, MAE identical).",
+  "cells": "GT v2.1 plane_valid and not GT overflow (unknown and overflow cells excluded)",
+  "label": "GT non_ovf_lethal (step_fp>2.5 cm or slope>15 deg)",
+  "score": "pred hazard score s = max(pred step_fp/2.5, pred slope_deg/15); s>1 equals the locked lethal rule; predicted overflow ignored",
+  "binning": "histogram AP/AUROC with 3000 bins on [0,6] (ties within 0.002 treated as one group)",
+  "groups": {
+    "clean": [
+      "clean"
+    ],
+    "e13_fx570": [
+      "e13_fx570"
+    ],
+    "pitch3": [
+      "rot_pitch_-3",
+      "rot_pitch_+3"
+    ],
+    "pitch5": [
+      "rot_pitch_-5",
+      "rot_pitch_+5"
+    ],
+    "joint3": [
+      "joint_p+3_r+3",
+      "joint_p+3_r-3",
+      "joint_p-3_r+3",
+      "joint_p-3_r-3"
+    ],
+    "joint5": [
+      "joint_p+5_r+5",
+      "joint_p+5_r-5",
+      "joint_p-5_r+5",
+      "joint_p-5_r-5"
+    ]
+  },
+  "primary": {
+    "P1": "AP on joint5 (4 sign combos pooled), seed-averaged: ef - rb_dr; supported if 95% CI > 0",
+    "P2": "degradation dAP = AP(clean) - AP(joint5), seed-averaged: ef - rb_dr; supported if 95% CI < 0"
+  },
+  "secondary": [
+    "AUROC",
+    "recall/precision/F1 at s>1",
+    "mean pred vs GT step_fp on GT step-lethal cells (flattening)",
+    "all groups",
+    "real-attitude frames abs(pitch_deg)>=1 (clean and joint5)",
+    "rb_static and ef_noafs as references (no joint5)"
+  ],
+  "ci": "block bootstrap over block_id (2000 reps, rng 0), AP recomputed per replicate; per-seed values reported; seed variance not in CI",
+  "reporting": "All groups/metrics reported regardless of outcome. Results do not replace or hide T6c/T6c_bumpy."
+}

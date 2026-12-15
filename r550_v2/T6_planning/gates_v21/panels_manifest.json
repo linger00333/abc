@@ -1,0 +1,748 @@
+{
+  "orig40": [
+    {
+      "tag": "01_uniform_r01",
+      "sample_id": "r01_000243",
+      "eval_valid_cells": 3582,
+      "non_ovf_lethal_cells": 4,
+      "lethal_cells": 4,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 0.11
+    },
+    {
+      "tag": "02_uniform_r01",
+      "sample_id": "r01_000269",
+      "eval_valid_cells": 1505,
+      "non_ovf_lethal_cells": 16,
+      "lethal_cells": 16,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 1.06
+    },
+    {
+      "tag": "03_uniform_r01",
+      "sample_id": "r01_000799",
+      "eval_valid_cells": 1799,
+      "non_ovf_lethal_cells": 96,
+      "lethal_cells": 96,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 5.34
+    },
+    {
+      "tag": "04_uniform_r01",
+      "sample_id": "r01_000826",
+      "eval_valid_cells": 3166,
+      "non_ovf_lethal_cells": 35,
+      "lethal_cells": 35,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 1.11
+    },
+    {
+      "tag": "05_uniform_r01",
+      "sample_id": "r01_001037",
+      "eval_valid_cells": 3205,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "06_uniform_r01",
+      "sample_id": "r01_001072",
+      "eval_valid_cells": 2782,
+      "non_ovf_lethal_cells": 7,
+      "lethal_cells": 8,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.25
+    },
+    {
+      "tag": "07_uniform_r01",
+      "sample_id": "r01_001656",
+      "eval_valid_cells": 2749,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "08_uniform_r01",
+      "sample_id": "r01_001682",
+      "eval_valid_cells": 3116,
+      "non_ovf_lethal_cells": 101,
+      "lethal_cells": 101,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 3.24
+    },
+    {
+      "tag": "09_uniform_r01",
+      "sample_id": "r01_001773",
+      "eval_valid_cells": 1998,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "10_uniform_r01",
+      "sample_id": "r01_001809",
+      "eval_valid_cells": 0,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "11_uniform_r03",
+      "sample_id": "r03_000189",
+      "eval_valid_cells": 3593,
+      "non_ovf_lethal_cells": 39,
+      "lethal_cells": 39,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 1.09
+    },
+    {
+      "tag": "12_uniform_r03",
+      "sample_id": "r03_000195",
+      "eval_valid_cells": 3721,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "13_uniform_r03",
+      "sample_id": "r03_000201",
+      "eval_valid_cells": 3681,
+      "non_ovf_lethal_cells": 71,
+      "lethal_cells": 71,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 1.93
+    },
+    {
+      "tag": "14_uniform_r03",
+      "sample_id": "r03_000207",
+      "eval_valid_cells": 4135,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "15_uniform_r03",
+      "sample_id": "r03_000213",
+      "eval_valid_cells": 1828,
+      "non_ovf_lethal_cells": 304,
+      "lethal_cells": 304,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 16.63
+    },
+    {
+      "tag": "16_uniform_r03",
+      "sample_id": "r03_000219",
+      "eval_valid_cells": 4205,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "17_uniform_r03",
+      "sample_id": "r03_000225",
+      "eval_valid_cells": 2604,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "18_uniform_r03",
+      "sample_id": "r03_000231",
+      "eval_valid_cells": 4347,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "19_uniform_r03",
+      "sample_id": "r03_000237",
+      "eval_valid_cells": 4491,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "20_uniform_r03",
+      "sample_id": "r03_000243",
+      "eval_valid_cells": 4280,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "21_uniform_r04",
+      "sample_id": "r04_000375",
+      "eval_valid_cells": 2463,
+      "non_ovf_lethal_cells": 592,
+      "lethal_cells": 592,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 24.04
+    },
+    {
+      "tag": "22_uniform_r04",
+      "sample_id": "r04_000403",
+      "eval_valid_cells": 3915,
+      "non_ovf_lethal_cells": 1227,
+      "lethal_cells": 1227,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 31.34
+    },
+    {
+      "tag": "23_uniform_r04",
+      "sample_id": "r04_000501",
+      "eval_valid_cells": 1883,
+      "non_ovf_lethal_cells": 307,
+      "lethal_cells": 406,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 16.3
+    },
+    {
+      "tag": "24_uniform_r04",
+      "sample_id": "r04_000540",
+      "eval_valid_cells": 2461,
+      "non_ovf_lethal_cells": 753,
+      "lethal_cells": 753,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 30.6
+    },
+    {
+      "tag": "25_uniform_r04",
+      "sample_id": "r04_000572",
+      "eval_valid_cells": 3561,
+      "non_ovf_lethal_cells": 81,
+      "lethal_cells": 81,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 2.27
+    },
+    {
+      "tag": "26_uniform_r04",
+      "sample_id": "r04_000606",
+      "eval_valid_cells": 3399,
+      "non_ovf_lethal_cells": 928,
+      "lethal_cells": 933,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 27.3
+    },
+    {
+      "tag": "27_uniform_r04",
+      "sample_id": "r04_001059",
+      "eval_valid_cells": 3785,
+      "non_ovf_lethal_cells": 49,
+      "lethal_cells": 49,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 1.29
+    },
+    {
+      "tag": "28_uniform_r04",
+      "sample_id": "r04_001088",
+      "eval_valid_cells": 4009,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "29_uniform_r04",
+      "sample_id": "r04_001481",
+      "eval_valid_cells": 4622,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "30_uniform_r04",
+      "sample_id": "r04_001509",
+      "eval_valid_cells": 4542,
+      "non_ovf_lethal_cells": 0,
+      "lethal_cells": 0,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 0.0
+    },
+    {
+      "tag": "31_top_hazard",
+      "sample_id": "r01_001797",
+      "eval_valid_cells": 48,
+      "non_ovf_lethal_cells": 48,
+      "lethal_cells": 48,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 100.0
+    },
+    {
+      "tag": "32_top_hazard",
+      "sample_id": "r01_001798",
+      "eval_valid_cells": 5,
+      "non_ovf_lethal_cells": 5,
+      "lethal_cells": 5,
+      "feasible": true,
+      "hr": false,
+      "non_ovf_pct": 100.0
+    },
+    {
+      "tag": "33_top_hazard",
+      "sample_id": "r04_000603",
+      "eval_valid_cells": 1888,
+      "non_ovf_lethal_cells": 1578,
+      "lethal_cells": 1621,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 83.58
+    },
+    {
+      "tag": "34_top_hazard",
+      "sample_id": "r04_000592",
+      "eval_valid_cells": 567,
+      "non_ovf_lethal_cells": 473,
+      "lethal_cells": 473,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 83.42
+    },
+    {
+      "tag": "35_top_hazard",
+      "sample_id": "r04_000588",
+      "eval_valid_cells": 1060,
+      "non_ovf_lethal_cells": 803,
+      "lethal_cells": 803,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 75.75
+    },
+    {
+      "tag": "36_top_hazard",
+      "sample_id": "r04_000410",
+      "eval_valid_cells": 2540,
+      "non_ovf_lethal_cells": 1916,
+      "lethal_cells": 1920,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 75.43
+    },
+    {
+      "tag": "37_top_hazard",
+      "sample_id": "r04_000589",
+      "eval_valid_cells": 738,
+      "non_ovf_lethal_cells": 540,
+      "lethal_cells": 540,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 73.17
+    },
+    {
+      "tag": "38_top_hazard",
+      "sample_id": "r04_000597",
+      "eval_valid_cells": 3469,
+      "non_ovf_lethal_cells": 2529,
+      "lethal_cells": 2529,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 72.9
+    },
+    {
+      "tag": "39_top_hazard",
+      "sample_id": "r04_000408",
+      "eval_valid_cells": 2859,
+      "non_ovf_lethal_cells": 2052,
+      "lethal_cells": 2052,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 71.77
+    },
+    {
+      "tag": "40_top_hazard",
+      "sample_id": "r04_000598",
+      "eval_valid_cells": 3484,
+      "non_ovf_lethal_cells": 2482,
+      "lethal_cells": 2482,
+      "feasible": false,
+      "hr": false,
+      "non_ovf_pct": 71.24
+    }
+  ],
+  "hr20": [
+    {
+      "tag": "01_hr",
+      "sample_id": "r01_000245",
+      "eval_valid_cells": 1894,
+      "non_ovf_lethal_cells": 8,
+      "lethal_cells": 1164,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 0.42,
+      "z_min_m": 2.835,
+      "only_z3": false
+    },
+    {
+      "tag": "02_hr",
+      "sample_id": "r01_000248",
+      "eval_valid_cells": 1446,
+      "non_ovf_lethal_cells": 36,
+      "lethal_cells": 36,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 2.49,
+      "z_min_m": 2.385,
+      "only_z3": false
+    },
+    {
+      "tag": "03_hr",
+      "sample_id": "r01_000251",
+      "eval_valid_cells": 3585,
+      "non_ovf_lethal_cells": 118,
+      "lethal_cells": 118,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 3.29,
+      "z_min_m": 3.435,
+      "only_z3": true
+    },
+    {
+      "tag": "04_hr",
+      "sample_id": "r01_000279",
+      "eval_valid_cells": 2201,
+      "non_ovf_lethal_cells": 101,
+      "lethal_cells": 101,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 4.59,
+      "z_min_m": 2.385,
+      "only_z3": false
+    },
+    {
+      "tag": "05_hr",
+      "sample_id": "r01_000803",
+      "eval_valid_cells": 1698,
+      "non_ovf_lethal_cells": 1,
+      "lethal_cells": 1,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 0.06,
+      "z_min_m": 2.115,
+      "only_z3": false
+    },
+    {
+      "tag": "06_hr",
+      "sample_id": "r01_000824",
+      "eval_valid_cells": 2329,
+      "non_ovf_lethal_cells": 161,
+      "lethal_cells": 161,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 6.91,
+      "z_min_m": 2.325,
+      "only_z3": false
+    },
+    {
+      "tag": "07_hr",
+      "sample_id": "r01_001061",
+      "eval_valid_cells": 2281,
+      "non_ovf_lethal_cells": 555,
+      "lethal_cells": 583,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 24.33,
+      "z_min_m": 2.025,
+      "only_z3": false
+    },
+    {
+      "tag": "08_hr",
+      "sample_id": "r01_001689",
+      "eval_valid_cells": 4297,
+      "non_ovf_lethal_cells": 414,
+      "lethal_cells": 414,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 9.63,
+      "z_min_m": 3.165,
+      "only_z3": true
+    },
+    {
+      "tag": "09_hr",
+      "sample_id": "r01_001786",
+      "eval_valid_cells": 1893,
+      "non_ovf_lethal_cells": 29,
+      "lethal_cells": 29,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 1.53,
+      "z_min_m": 3.735,
+      "only_z3": true
+    },
+    {
+      "tag": "10_hr",
+      "sample_id": "r03_000191",
+      "eval_valid_cells": 3879,
+      "non_ovf_lethal_cells": 4,
+      "lethal_cells": 4,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 0.1,
+      "z_min_m": 3.165,
+      "only_z3": true
+    },
+    {
+      "tag": "11_hr",
+      "sample_id": "r03_000201",
+      "eval_valid_cells": 3681,
+      "non_ovf_lethal_cells": 71,
+      "lethal_cells": 71,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 1.93,
+      "z_min_m": 3.645,
+      "only_z3": true
+    },
+    {
+      "tag": "12_hr",
+      "sample_id": "r04_000382",
+      "eval_valid_cells": 4608,
+      "non_ovf_lethal_cells": 345,
+      "lethal_cells": 345,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 7.49,
+      "z_min_m": 1.665,
+      "only_z3": false
+    },
+    {
+      "tag": "13_hr",
+      "sample_id": "r04_000391",
+      "eval_valid_cells": 4626,
+      "non_ovf_lethal_cells": 416,
+      "lethal_cells": 416,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 8.99,
+      "z_min_m": 3.315,
+      "only_z3": true
+    },
+    {
+      "tag": "14_hr",
+      "sample_id": "r04_000513",
+      "eval_valid_cells": 4224,
+      "non_ovf_lethal_cells": 468,
+      "lethal_cells": 468,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 11.08,
+      "z_min_m": 3.465,
+      "only_z3": true
+    },
+    {
+      "tag": "15_hr",
+      "sample_id": "r04_000542",
+      "eval_valid_cells": 2473,
+      "non_ovf_lethal_cells": 527,
+      "lethal_cells": 527,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 21.31,
+      "z_min_m": 2.205,
+      "only_z3": false
+    },
+    {
+      "tag": "16_hr",
+      "sample_id": "r04_000577",
+      "eval_valid_cells": 2890,
+      "non_ovf_lethal_cells": 121,
+      "lethal_cells": 121,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 4.19,
+      "z_min_m": 2.505,
+      "only_z3": false
+    },
+    {
+      "tag": "17_hr",
+      "sample_id": "r04_001043",
+      "eval_valid_cells": 3208,
+      "non_ovf_lethal_cells": 56,
+      "lethal_cells": 56,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 1.75,
+      "z_min_m": 3.615,
+      "only_z3": true
+    },
+    {
+      "tag": "18_hr",
+      "sample_id": "r04_001044",
+      "eval_valid_cells": 2979,
+      "non_ovf_lethal_cells": 45,
+      "lethal_cells": 45,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 1.51,
+      "z_min_m": 3.795,
+      "only_z3": true
+    },
+    {
+      "tag": "19_hr",
+      "sample_id": "r04_001058",
+      "eval_valid_cells": 3619,
+      "non_ovf_lethal_cells": 35,
+      "lethal_cells": 35,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 0.97,
+      "z_min_m": 3.195,
+      "only_z3": true
+    },
+    {
+      "tag": "20_hr",
+      "sample_id": "r04_001076",
+      "eval_valid_cells": 841,
+      "non_ovf_lethal_cells": 175,
+      "lethal_cells": 175,
+      "feasible": true,
+      "hr": true,
+      "non_ovf_pct": 20.81,
+      "z_min_m": 1.845,
+      "only_z3": false
+    }
+  ],
+  "r03_top10": [
+    {
+      "tag": "01_r03top",
+      "sample_id": "r03_000308",
+      "eval_valid_cells": 4186,
+      "non_ovf_lethal_cells": 527,
+      "lethal_cells": 527,
+      "feasible": null,
+      "hr": null,
+      "non_ovf_pct": 12.59
+    },
+    {
+      "tag": "02_r03top",
+      "sample_id": "r03_000211",
+      "eval_valid_cells": 1874,
+      "non_ovf_lethal_cells": 382,
+      "lethal_cells": 382,
+      "feasible": null,
+      "hr": null,
+      "non_ovf_pct": 20.38
+    },
+    {
+      "tag": "03_r03top",
+      "sample_id": "r03_000213",
+      "eval_valid_cells": 1828,
+      "non_ovf_lethal_cells": 304,
+      "lethal_cells": 304,
+      "feasible": null,
+      "hr": null,
+      "non_ovf_pct": 16.63
+    },
+    {
+      "tag": "04_r03top",
+      "sample_id": "r03_000307",
+      "eval_valid_cells": 4039,
+      "non_ovf_lethal_cells": 248,
+      "lethal_cells": 248,
+      "feasible": null,
+      "hr": null,
+      "non_ovf_pct": 6.14
+    },
+    {
+      "tag": "05_r03top",
+      "sample_id": "r03_000127",
+      "eval_valid_cells": 3395,
+      "non_ovf_lethal_cells": 210,
+      "lethal_cells": 219,
+      "feasible": null,
+      "hr": null,
+      "non_ovf_pct": 6.19
+    },
+    {
+      "tag": "06_r03top",
+      "sample_id": "r03_000310",
+      "eval_valid_cells": 4263,
+      "non_ovf_lethal_cells": 208,
+      "lethal_cells": 208,
+      "feasible": null,
+      "hr": null,
+      "non_ovf_pct": 4.88
+    },
+    {
+      "tag": "07_r03top",
+      "sample_id": "r03_000309",
+      "eval_valid_cells": 3672,
+      "non_ovf_lethal_cells": 201,
+      "lethal_cells": 201,
+      "feasible": null,
+      "hr": null,
+      "non_ovf_pct": 5.47
+    },
+    {
+      "tag": "08_r03top",
+      "sample_id": "r03_000311",
+      "eval_valid_cells": 4342,
+      "non_ovf_lethal_cells": 156,
+      "lethal_cells": 156,
+      "feasible": null,
+      "hr": null,
+      "non_ovf_pct": 3.59
+    },
+    {
+      "tag": "09_r03top",
+      "sample_id": "r03_000306",
+      "eval_valid_cells": 2574,
+      "non_ovf_lethal_cells": 153,
+      "lethal_cells": 153,
+      "feasible": null,
+      "hr": null,
+      "non_ovf_pct": 5.94
+    },
+    {
+      "tag": "10_r03top",
+      "sample_id": "r03_000198",
+      "eval_valid_cells": 3494,
+      "non_ovf_lethal_cells": 148,
+      "lethal_cells": 148,
+      "feasible": null,
+      "hr": null,
+      "non_ovf_pct": 4.24
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-14",
+  "purpose": "descriptive mechanism figures: where in the BEV and at which forward distance the elevation error of RoadBEV+Aug and EF-Elev grows under camera-attitude perturbation; no hypothesis test; run once; reported whatever the result",
+  "data": "R550 block60 test split (543 frames); models rb_dr (RoadBEV+Aug) and ef (EF-Elev); all three seeds 307/1101/2202; conditions clean, pitch +-3, pitch +-5, joint (pitch,roll) +-3 x4 sign combos, joint +-5 x4; cached predictions from cache/r550_v2/preds and preds_joint5",
+  "mask": "per frame and condition m_in = valid & vis(warp under the condition) & ~overflow, identical to T3 per_frame; every (model, seed, condition, frame) is checked against T3 per_frame n_cells (exact) and MAE (abs diff < 1e-3); any mismatch aborts",
+  "cell_maps": "per seed and group (signs pooled): sum over frames and conditions of |GT - pred| on m_in divided by the number of contributing frames; then mean over the 3 seeds; cells with fewer than 30 contributing frames per condition shown gray; difference map = EF-Elev minus RoadBEV+Aug",
+  "signed_bias_maps": "per single condition (clean, pitch -5/+5, joint -5/+5 x4): mean (GT - pred) per cell, mean over seeds; same count threshold",
+  "range_curves": "8 forward-distance bins of 0.36 m (12 BEV rows each) from 1.20 to 4.08 m; per seed and group the cell-pooled MAE within each bin; plotted as mean over seeds with min-max band",
+  "display": "fixed a priori: |error| 0-5 cm (magma), difference +-2 cm (RdBu_r, blue = EF-Elev lower), signed bias +-3 cm (RdBu_r); BEV shown forward-up, lateral x in m"
+}

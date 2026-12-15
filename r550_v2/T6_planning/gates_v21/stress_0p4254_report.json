@@ -1,0 +1,16 @@
+{
+  "sigma_cm": 0.42537126310988177,
+  "seeds": "502-531 (30 seeds)",
+  "valid_29_30_rows_total": 1543,
+  "C1_gap_rows_total": 5,
+  "far_eval_total": 64806,
+  "C2_far_fp_total": 0,
+  "col29_valid_total": 1543,
+  "col29_lethal_total": 1524,
+  "C3_col29_detection_rate_pct": 98.76863253402463,
+  "col30_valid_total": 1543,
+  "col30_lethal_total": 1530,
+  "C3_col30_detection_rate_pct": 99.15748541801685,
+  "band_27_32_valid_rows_total": 1543,
+  "band_27_32_zero_lethal_rows_total": 2
+}

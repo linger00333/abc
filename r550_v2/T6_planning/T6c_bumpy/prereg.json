@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-13",
+  "purpose": "Test the claim \"EF-Elev is better than calibrated RoadBEV+Aug under bumpy conditions\" in the T6c planning proxy.",
+  "fixed_unchanged": "v2.1 operator (sha dde5007e...), planner params and per-frame seed 900000+fi identical to G4 oracle/T6c; T=1 predictions.",
+  "real_attitude_subsets": {
+    "source": "splits/block60_test.csv pitch_deg / tilt_deg (GT road-plane attitude in chassis frame, same as T4)",
+    "primary": "abs(pitch_deg) >= 1",
+    "secondary": [
+      "pitch_deg >= 1 (nose-up)",
+      "pitch_deg < -1 (nose-down)",
+      "tilt_deg >= 2",
+      "tilt_deg >= 4 (descriptive only, n<20)"
+    ]
+  },
+  "synthetic_groups": {
+    "clean": [
+      "clean"
+    ],
+    "pitch5": [
+      "rot_pitch_-5",
+      "rot_pitch_+5"
+    ],
+    "joint3": [
+      "joint_p+3_r+3",
+      "joint_p+3_r-3",
+      "joint_p-3_r+3",
+      "joint_p-3_r-3"
+    ],
+    "joint5": [
+      "joint_p+5_r+5",
+      "joint_p+5_r-5",
+      "joint_p-5_r+5",
+      "joint_p-5_r-5"
+    ]
+  },
+  "metrics": {
+    "M1_primary": "lethal-hit rate on HR frames (oracle-feasible and GT lethal in swept corridor); lower is better",
+    "M2": "same on HR frames excluding those triggered only by z>=3 m",
+    "M3": "on oracle-feasible frames: safe_success, goal_reach, detour_ratio (false-hazard blocking/detours)"
+  },
+  "contrast": "ef - rb_dr; seed-averaged per-frame diff; cluster bootstrap over block_id (10000, rng 0); per-seed diffs reported; seed variance not in CI",
+  "decision_rule": "Planning claim counted as SUPPORTED only if, for M1, ef - rb_dr has 95% CI entirely < 0 in at least one of the two pre-declared primary tests: (a) joint5 on all 105 HR frames, (b) clean on HR frames with abs(pitch)>=1; AND no primary test shows CI entirely > 0. Otherwise NOT SUPPORTED. All subsets and groups reported regardless."
+}

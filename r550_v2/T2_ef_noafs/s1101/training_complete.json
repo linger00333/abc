@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "method": "ef_elev",
+  "seed": 1101,
+  "split": "block60",
+  "epochs": 30,
+  "best_epoch": 6,
+  "best_val_MAE_cm": 0.811031743046021,
+  "best_ckpt_sha256": "7f1da5a6cc22c0fc3e4d9e5b990a0e020a190112e4ad0b3a04b51b9d5f7a58a2",
+  "elapsed_s": 2033.3
+}

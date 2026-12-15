@@ -1,0 +1,31 @@
+{
+  "script_sha256": "4e77ce36b1cc8f6be90293d8787c7a70da575eb5654234885e38a4adbb5463b0",
+  "spec_sha256": "f72b60d06fc8853f391ba76b344cd917980407ec55173ff64c225568dbb2b4d2",
+  "per_frame_sha256": "879222812bd66a42ea1447839be9a2f237ec0de0b9ad96289b5e44efca717832",
+  "frames": 543,
+  "seeds": [
+    307,
+    1101,
+    2202
+  ],
+  "conds": [
+    "clean",
+    "rot_pitch_-3",
+    "rot_pitch_+3",
+    "rot_pitch_-5",
+    "rot_pitch_+5",
+    "joint_p-3_r-3",
+    "joint_p+3_r+3",
+    "joint_p+3_r-3",
+    "joint_p-3_r+3",
+    "joint_p-5_r-5",
+    "joint_p+5_r+5",
+    "joint_p+5_r-5",
+    "joint_p-5_r+5"
+  ],
+  "per_frame_check": {
+    "n_cells_mismatch": 0,
+    "max_mae_diff": 0.0008258819580078125
+  },
+  "elapsed_s": 14.4
+}

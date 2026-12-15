@@ -1,0 +1,24 @@
+id,user_label,physical_id,split,note
+r04_S04,speed_bump,B1,test,user confirmed 2026-12-14
+r04_S05,speed_bump,B2,val,user confirmed 2026-12-14; yellow-black bump visible
+r01_S12,speed_bump,B3,val,user confirmed 2026-12-14; likely same bump as r01_S13 (centroids 3.34 m apart; odometry jump in r01_S13 span) - treated as one physical structure
+r01_S13,speed_bump,B3,val,user confirmed 2026-12-14; see r01_S12
+r04_S07,manhole_region,M1,test,user: manhole; raised round well covers on grass (r04_000424 shows two); candidate region 11.1 x 4.7 m includes surrounding grass - cover masks still to be defined
+r04_S08,manhole_region,M2,test,user: manhole; raised round well covers on grass (r04_000602 shows two); candidate region 11.8 x 5.4 m includes surrounding grass - cover masks still to be defined
+r01_S01,not_target,,test,user: grass / curb / flat (not specified per id)
+r01_S02,not_target,,test,user: grass / curb / flat (not specified per id)
+r01_S03,not_target,,val,user: grass / curb / flat (not specified per id)
+r01_S04,not_target,,val,user: grass / curb / flat (not specified per id)
+r01_S05,not_target,,test,user: grass / curb / flat (not specified per id)
+r01_S06,not_target,,test,user: grass / curb / flat (not specified per id)
+r01_S07,not_target,,test,user: grass / curb / flat (not specified per id)
+r01_S08,not_target,,test,user: grass / curb / flat (not specified per id)
+r01_S09,not_target,,test,user: grass / curb / flat (not specified per id); T14 paving-edge scene
+r01_S10,not_target,,test,user: grass / curb / flat (not specified per id)
+r01_S11,not_target,,test,user: grass / curb / flat (not specified per id)
+r01_S14,not_target,,val+test,user: grass / curb / flat (not specified per id)
+r03_S01,not_target,,test,user: grass / curb / flat (not specified per id)
+r04_S01,not_target,,val,user: grass / curb / flat (not specified per id)
+r04_S02,not_target,,test,user: grass / curb / flat (not specified per id)
+r04_S03,not_target,,val,user: grass / curb / flat (not specified per id)
+r04_S06,not_target,,val,user: grass / curb / flat (not specified per id)

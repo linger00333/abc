@@ -1,0 +1,43 @@
+{
+  "threshold_P90_trainval_w_xy_dps": 10.559989159984617,
+  "per_recording": {
+    "r01": {
+      "anchors_in_imu_span_frac": 1.0,
+      "duration_s": 1176.602606953,
+      "n_windows": 1177,
+      "n_covered": 699,
+      "n_uncovered": 478,
+      "odometry_source": "rosbag2_1970_01_01-08_37_42/odometry/odom/data.csv",
+      "uncovered_windows_ge_thr": 17,
+      "covered_windows_ge_thr": 73,
+      "uncovered_moving_ge_thr": 17
+    },
+    "r03": {
+      "anchors_in_imu_span_frac": 1.0,
+      "duration_s": 158.987302421,
+      "n_windows": 159,
+      "n_covered": 107,
+      "n_uncovered": 52,
+      "odometry_source": "rosbag2_1970_01_01-08_53_57/odometry/odom/data.csv",
+      "uncovered_windows_ge_thr": 1,
+      "covered_windows_ge_thr": 13,
+      "uncovered_moving_ge_thr": 1
+    },
+    "r04": {
+      "anchors_in_imu_span_frac": 1.0,
+      "duration_s": 775.895584512,
+      "n_windows": 776,
+      "n_covered": 752,
+      "n_uncovered": 24,
+      "odometry_source": "rosbag2_2026_12_04-10_57_42/odometry/odom/data.csv",
+      "uncovered_windows_ge_thr": 4,
+      "covered_windows_ge_thr": 73,
+      "uncovered_moving_ge_thr": 4
+    }
+  },
+  "n_candidate_segments": 4,
+  "candidate_seconds_total": 12,
+  "note": "start_s/end_s are seconds from the first IMU message of the recording",
+  "script_sha256": "7aea33b35cbe3e063d3170a8ae08d80e162692b2e088d591861535816ebcbcf7",
+  "prereg_sha256": "827af1a5590d0eda671f365093a99fd5256057af91d8ec47339e79d0541f77c6"
+}

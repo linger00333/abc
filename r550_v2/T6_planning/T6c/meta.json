@@ -1,0 +1,71 @@
+{
+  "script_sha256": "c0ec1bc12513eb4a2415db67e7e3f1c3dd3f1c3f04ba83e4d50610e19999ea28",
+  "traversability_v21_sha256": "dde5007e82621251bc98b34185a4720706880b15960242523230086d54336f7b",
+  "replay_planner_sha256": "2ee26d6030575e01df49fa73d629d8f1c3e26c4567b6c9b5d01d09fb2c945039",
+  "pred_cache": "/data/lixl/protrav_project/cache/r550_v2/preds",
+  "temperature": "T=1 cache from eval_roscar_v2 full_block60",
+  "planner": {
+    "start_xz": [
+      0.0,
+      1.28
+    ],
+    "z_target": 3.75,
+    "v_bounds": [
+      0.35,
+      0.6
+    ],
+    "t_steps": 65,
+    "fp_half_xz": [
+      0.1,
+      0.13
+    ]
+  },
+  "planner_seed": "900000+fi (identical to G4 oracle, common random numbers)",
+  "pred_costmap": "compute_pred_traversability_v21(mu, p_ovf): cost, lethal.float() as pleth",
+  "models": [
+    "ef",
+    "rb_dr",
+    "rb_static",
+    "ef_noafs"
+  ],
+  "seeds": [
+    307,
+    1101,
+    2202
+  ],
+  "conds": [
+    "clean",
+    "e13_fx570",
+    "rot_pitch_-3",
+    "rot_pitch_+3",
+    "rot_pitch_-5",
+    "rot_pitch_+5",
+    "joint_p+3_r+3",
+    "joint_p+3_r-3",
+    "joint_p-3_r+3",
+    "joint_p-3_r-3"
+  ],
+  "groups": {
+    "clean": [
+      "clean"
+    ],
+    "e13_fx570": [
+      "e13_fx570"
+    ],
+    "pitch3": [
+      "rot_pitch_-3",
+      "rot_pitch_+3"
+    ],
+    "pitch5": [
+      "rot_pitch_-5",
+      "rot_pitch_+5"
+    ],
+    "joint3": [
+      "joint_p+3_r+3",
+      "joint_p+3_r-3",
+      "joint_p-3_r+3",
+      "joint_p-3_r-3"
+    ]
+  },
+  "elapsed_s": 230.7
+}

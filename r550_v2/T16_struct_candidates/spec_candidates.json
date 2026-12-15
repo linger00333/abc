@@ -1,0 +1,20 @@
+{
+  "id": "T16_struct_candidates (step 1 of structure-labelled evaluation)",
+  "written": "2026-12-14, before the script exists and before any candidate is computed",
+  "purpose": "List candidate real structures (speed bump, curb, step, paving edge, depression) in block60 val and test frames for human confirmation. Output is a labelling aid, not an evaluation.",
+  "inputs_allowed": ["block60_val.csv / block60_test.csv rows", "GT npz (gt_cm, valid_mask, vis_mask, overflow_mask, plane_abc, T_img_from_anchor)", "odometry /odom_combined via gt_base_ops.pose_series/pose at anchor_timestamp_ns", "camera images (display only)"],
+  "inputs_forbidden": ["any model prediction or checkpoint", "train-split frames"],
+  "frames": "all val+test frames with is_parked == 0 and pose available; parked / pose-less frames listed in run.log",
+  "per_frame_relief": "eval mask m = valid & vis & ~overflow; relief = gt - 31x31 box mean of gt over m; defined where m and box count >= 0.3*961",
+  "world_grid": "5 cm cells in odometry frame; BEV cell (x, z) -> base (z, -x, 0) -> world via pose(anchor); per recording",
+  "accumulation": "per frame and world cell: mean relief of the frame's BEV cells in that world cell. n_cover = frames touching the cell; world mean = mean of per-frame means",
+  "support": "a frame supports a cell if its per-frame mean has |value| > 1.0 cm and the same sign as the world mean",
+  "travel": "s = cumulative odometry path length per recording over consecutive samples, each step clipped to 0.5 m (odometry jumps)",
+  "candidate_cell": "n_cover >= 4 AND |world mean| >= 1.5 cm AND support / n_cover >= 0.6 AND (max s - min s over supporting frames) >= 0.3 m",
+  "instance": "candidate cells grouped by connectivity after dilation with radius 0.30 m (6 cells); keep instances with >= 10 cells and PCA extent >= 0.30 m",
+  "instance_descriptors": "recording, splits, visible frames (>= 50% of instance cells inside BEV ROI and in m), first/last sample, length, orientation vs heading at representative frame (across > 60 deg, along < 30 deg, else oblique), raised/lowered/both, peak +/- world mean relief, tentative type (suggestion only)",
+  "representative_frame": "visible frame whose instance centroid z is closest to 2.2 m",
+  "confirmation_sheet": "per instance: camera image with instance cells projected on the GT plane, GT relief map of the representative frame with instance outline, world-frame mean relief with robot path; plus blank confirm_template.csv",
+  "safety_stop": "if more than 150 instances, write the CSV only and stop before drawing sheets",
+  "changes": "any threshold change after seeing outputs is a new version (spec_candidates_v2.json, new output dir); this version is kept"
+}

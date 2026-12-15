@@ -1,0 +1,12 @@
+{
+  "r03_train_frames": 139,
+  "frames_with_ge5_valid_rows": 139,
+  "n_adj_pairs_all": 11900,
+  "n_adj_pairs_far_z_ge_3m": 4454,
+  "raw_row_mean_centered_std_cm": 0.53978046752711,
+  "linear_detrended_row_offset_std_cm": 0.42537126310988177,
+  "per_frame_detrend_std_median_cm": 0.30830000678551434,
+  "adj_row_diff_std_div_sqrt2_cm": 0.15646549528126483,
+  "sigma_far_cm": 0.23315436295371497,
+  "sigma_test_cm": 0.23315436295371497
+}

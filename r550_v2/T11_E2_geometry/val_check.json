@@ -1,0 +1,28 @@
+{
+  "n_conds": 32,
+  "hit_rate": 0.5625,
+  "primary_pass(hit_rate>=0.8)": false,
+  "spearman_F_vs_ef_minus_rb_dr": -0.7443368276494347,
+  "secondary_pass(rho<=-0.5)": true,
+  "spearman_F_vs_ef_minus_rb_static(descriptive)": -0.4754607215337508,
+  "misses": [
+    "rot_pitch_-1",
+    "rot_pitch_+1",
+    "rot_pitch_+2",
+    "rot_roll_-3",
+    "rot_roll_+3",
+    "rot_roll_-5",
+    "rot_roll_+5",
+    "joint_p-1_r-1",
+    "joint_p-1_r+1",
+    "joint_p+1_r-1",
+    "joint_p+1_r+1",
+    "joint_p+2_r-2",
+    "joint_p+2_r+2",
+    "joint_p+5_r-5"
+  ],
+  "prereg_sha256": "f4e6d3738b45187ebbdf21aad594353aadbcda13e912d4842a6a123febaa6ae6",
+  "prediction_sha256": "6c7e6bb4cfe42ed18eff7912927cb800cd9d39a826bd42853c1eab5093ea7b0e",
+  "per_frame_sha256": "e49d6cc1bdd96d116cffcf3bc9edf158b75a20e3a2e7ee3727b4e1bf467d9150",
+  "script_sha256": "a2d82aaa47f2c94e18af073539bcd8f93b22531a6eb5f6b6dcfddd93c546de2b"
+}

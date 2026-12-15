@@ -1,0 +1,30 @@
+{
+  "frames": 64,
+  "ckpt": "e6_ef_elev_s1101/best",
+  "epoch": 4,
+  "load_s": 0.36144566535949707,
+  "run_s": 2.626210927963257,
+  "projected_full_s_conservative": 282.58302915096283,
+  "budget_s": 2700,
+  "go": true,
+  "peak_gpu_mem_GB": 0.99384832,
+  "note": "projection assumes data loading repeats per checkpoint; full run loads each batch once for all 8",
+  "first64_mean_decode": {
+    "frames": 64,
+    "MAE_cm": 1.4906022832728922,
+    "flat_MAE_cm": 1.5966003122739494,
+    "rho": 0.009238054668574717,
+    "relief_cells": 28998,
+    "relief_MAE_cm": 3.3384982154295013,
+    "flat_relief_MAE_cm": 3.619734171105151,
+    "smooth_oracle_relief_MAE_cm": 2.430692663948506,
+    "amp_ratio_extra": 0.10371112486406432,
+    "lethal_cells": 6138,
+    "pred_step_on_gt_lethal_cm": 0.24345087635336318,
+    "gt_step_on_gt_lethal_cm": 4.183480276001824,
+    "share_pred_step_gt1cm": 0.009612251547735418,
+    "entropy_relief_extra": 3.1477839383957953,
+    "entropy_nonrelief_extra": 2.686983732997348,
+    "mode_minus_mean_relief_cm_extra": 0.7890296509661948
+  }
+}

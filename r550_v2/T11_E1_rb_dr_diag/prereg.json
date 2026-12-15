@@ -1,0 +1,20 @@
+{
+  "id": "T11-E1 rb_dr vs rb_static diagnosis on validation",
+  "date": "2026-12-13",
+  "authorized_by_user": "E2 + E1 + E4 (reply 2026-12-13)",
+  "purpose": "Test whether rb_dr (projection updated during +-1 deg augmentation) is worse than rb_static (projection kept static during augmentation) under large pitch because it never saw feature/cell misalignment in training, and whether its extra error is concentrated far from the car.",
+  "data": "splits/block60_val.csv (542 frames). block60_test is NOT used.",
+  "models": "existing checkpoints only: ef (e6_ef_elev_s*), rb_static (e6_roadbev_mono_s*), rb_dr (e6v2_roadbev_mono_dr_s*), seeds 307/1101/2202; no training",
+  "settings": "eval_roscar_v2.evaluate_condition, T=1, batch size 1, 33 conditions (clean + 32 perturbed; e13 excluded); GPU1 via CUDA_VISIBLE_DEVICES=1",
+  "scripts": ["code/protrav_ros/t11_e1_val_eval.py (mamba env, GPU)", "code/protrav_ros/t11_e1e2_val_decision.py (isfusion env, CPU)"],
+  "groups": "pitchM = {rot_pitch_-M, rot_pitch_+M}; rollM likewise; jointM = 4 sign combos; per-frame value averaged over the group's conditions, then over seeds; frames kept only if finite for both models in all conditions and seeds",
+  "ci": "cluster bootstrap over block_id (rec_short + rec_idx//60), 10000 reps, rng seed 0; CI excludes seed variance; per-seed differences reported",
+  "H1": "rb_static - rb_dr on group pitch5: supported iff 95% CI upper bound < 0",
+  "H2": "for rb_dr on group pitch5, extra error mass D_b = sum over seeds, conditions, frames of n_b(pert) * (MAE_b(pert) - MAE_b(clean)) for bands b1 [1.2,2), b2 [2,3), b3 [3,4.08] m (frames with n_b>0 in both); share_b3 = D_b3 / (D_b1 + D_b2 + D_b3); supported iff total > 0 and share_b3 >= 0.6",
+  "decision": "mechanism supported iff H1 and H2",
+  "descriptive": "all groups for ef - rb_dr, ef - rb_static, rb_static - rb_dr; band degradation for rb_dr, rb_static, ef on pitch3/pitch5/joint5",
+  "interpretation_if_supported": "static-misalignment augmentation is itself a robustification; EF matches it without needing the misalignment distribution; main tables must include rb_static",
+  "interpretation_if_not": "rb_dr vs rb_static difference treated as seed noise; main table uses the stronger of the two per condition",
+  "limits": "does not establish causality of the augmentation mode (would need retraining, E7); val was used for clean checkpoint selection, perturbed val results have never been computed",
+  "write_policy": "new directory results/r550_v2/T11_E1_rb_dr_diag/ only; run-once locks on val_eval/per_frame.csv and decision.json"
+}

@@ -1,0 +1,65 @@
+{
+  "script_sha256": "f2f2cd14370f147cb9c626f584865b27bda440fb86f0cd82c833df88c068581c",
+  "spec_sha256": "766c6c11c85d662bf130a83a53a5fdfd0721f11ac2d818ea2abb191dec250d29",
+  "per_frame_sha256": "879222812bd66a42ea1447839be9a2f237ec0de0b9ad96289b5e44efca717832",
+  "seed": 1101,
+  "caches": [
+    "ef_s1101_clean.npz",
+    "ef_s1101_joint_p+3_r+3.npz",
+    "ef_s1101_joint_p+3_r-3.npz",
+    "ef_s1101_joint_p+5_r+5.npz",
+    "ef_s1101_joint_p+5_r-5.npz",
+    "ef_s1101_joint_p-3_r+3.npz",
+    "ef_s1101_joint_p-3_r-3.npz",
+    "ef_s1101_joint_p-5_r+5.npz",
+    "ef_s1101_joint_p-5_r-5.npz",
+    "ef_s1101_rot_pitch_+3.npz",
+    "ef_s1101_rot_pitch_+5.npz",
+    "ef_s1101_rot_pitch_-3.npz",
+    "ef_s1101_rot_pitch_-5.npz",
+    "rb_dr_s1101_clean.npz",
+    "rb_dr_s1101_joint_p+3_r+3.npz",
+    "rb_dr_s1101_joint_p+3_r-3.npz",
+    "rb_dr_s1101_joint_p+5_r+5.npz",
+    "rb_dr_s1101_joint_p+5_r-5.npz",
+    "rb_dr_s1101_joint_p-3_r+3.npz",
+    "rb_dr_s1101_joint_p-3_r-3.npz",
+    "rb_dr_s1101_joint_p-5_r+5.npz",
+    "rb_dr_s1101_joint_p-5_r-5.npz",
+    "rb_dr_s1101_rot_pitch_+3.npz",
+    "rb_dr_s1101_rot_pitch_+5.npz",
+    "rb_dr_s1101_rot_pitch_-3.npz",
+    "rb_dr_s1101_rot_pitch_-5.npz"
+  ],
+  "planner_check": {
+    "oracle": {
+      "ok": true,
+      "lethal_hit": 1.0,
+      "goal_reach": 1.0,
+      "mean_gt_cost": 0.7501765489578247,
+      "mean_gt_cost_reimpl": 0.7501765489578247
+    },
+    "rb_dr": {
+      "ok": true,
+      "lethal_hit": 1.0,
+      "goal_reach": 1.0,
+      "mean_gt_cost": 0.8285564184188843,
+      "mean_gt_cost_reimpl": 0.8285564184188843
+    },
+    "ef": {
+      "ok": true,
+      "lethal_hit": 1.0,
+      "goal_reach": 1.0,
+      "mean_gt_cost": 0.7778333425521851,
+      "mean_gt_cost_reimpl": 0.7778333425521851
+    }
+  },
+  "counts": {
+    "A": 60,
+    "B": 15,
+    "C": 60,
+    "F": 12,
+    "B_eligible": 201
+  },
+  "elapsed_s": 78.5
+}

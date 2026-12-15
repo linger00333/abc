@@ -1,0 +1,7 @@
+{
+ "id": "T17v2_struct_eval_manual addendum 1",
+ "written": "2026-12-14, after spec.json (sha256 12df4249...) and before the evaluation script exists or any prediction is computed",
+ "clarification_stationary_dedup": "Polygons propagated from different source outlines can have different vertex counts; such polygons are never treated as stationary duplicates (comparison only when the vertex arrays have the same shape).",
+ "gt_only_preview": "A GT-only count of frames passing the spec gates was printed (not saved) before this addendum: BUMP1 6 kept of 7 (1 below the GT contrast gate), BUMP2 16 of 18 (2 stationary duplicates), BUMP3 14 of 35 (16 stationary duplicates, 5 below the gate), MH1 32 of 33, MH4 13 of 14, POLE1 10 of 18 (8 stationary duplicates). The script recomputes and logs these counts.",
+ "no_other_change": "All other items of spec.json unchanged."
+}

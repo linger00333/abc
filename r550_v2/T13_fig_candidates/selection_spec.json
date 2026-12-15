@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-14",
+  "purpose": "candidate pool so the user can hand-pick ILLUSTRATIVE examples for journal figures; not used for any quantitative claim (claims stay with full-test-set T3/T6d results)",
+  "models_seed": "rb_dr (RoadBEV+Aug) and ef (EF-Elev), seed 1101 for both (median-MAE seed at joint(-5,-5) under the T12 rule); fixed everywhere, no seed shopping",
+  "A_elevation": "per strong condition c in joint(+-5,+-5) x4 and pitch +-5 x2: frames with n_cells(c)>=2000, EF MAE(c)<=3.0 cm and RoadBEV+Aug clean MAE<=3.0 cm; score g = [MAE_rb(c)-MAE_ef(c)] - [MAE_rb(clean)-MAE_ef(clean)] (gain attributable to the perturbation; T3 per_frame MAE); at most one frame per block_id per condition; top 10 per condition",
+  "B_sweep": "frames passing the A filters in all 6 strong conditions, ranked by mean g over them; at most one per block_id; top 24; card rows = clean, joint 3 and 5 deg with the sign combo of the frame best joint-5 g, pitch 3 and 5 deg with the sign of its best pitch-5 g",
+  "C_costmap": "locked v2.1 traversability operator on GT (T6c/T6d masks: valid & vis & ~ovf, overflow lethal) and on predictions (cost; lethal incl. p_ovf>0.5 as given to the planner in T6c); cost-MAE = mean |cost_pred-cost_gt| on GT eval_valid cells; score hc = [costMAE_rb(c)-costMAE_ef(c)] - [costMAE_rb(clean)-costMAE_ef(clean)]; frames with >=1500 eval cells; at most one per block_id per condition; top 10 per strong condition; MPPI paths with T6c settings (start (0,1.28) m, goal z 3.75 m, generator seed 900000+frame index, oracle_safe), re-implemented only to return the path and checked against replay_planner.mppi_plan_and_score",
+  "F_failures": "lowest g over all strong conditions (n_cells>=2000), at most one per block_id, 12 rows: candidates for a limitations figure",
+  "display": "elevation +-5 cm viridis (white = no GT); error = GT - prediction +-3 cm RdBu_r (gray = no GT); front view = perturbed camera input with true ROI footprint (red) and static-calibration footprint (white dashed); centre profile = mean over |x|<=0.15 m on GT-valid visible cells"
+}

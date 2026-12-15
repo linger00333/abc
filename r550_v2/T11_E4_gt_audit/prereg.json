@@ -1,0 +1,26 @@
+{
+  "id": "T11-E4 GT plane-bound audit + IMU scan of frames never used",
+  "date": "2026-12-13",
+  "authorized_by_user": "E2 + E1 + E4 (reply 2026-12-13)",
+  "part_a_plane_audit": {
+    "script": "code/protrav_ros/t11_e4_gt_plane_audit.py (isfusion env, CPU, 16 processes)",
+    "data": "block60_train + block60_val frames (3008); saved aligned body points gt/roscar_v12/aligned_pts/*.npz (read only). Test frames are not read.",
+    "fits": "refitC = gt_v12_core.fit_chassis_anchored_road_plane_v12(pts) with original bounds; relaxed = same function with c_bounds=(0.078,0.278) and max_tilt_deg=15 (only change)",
+    "metric": "per-frame mean |dh| over the 96x60 ROI cell centres, dh = 100*((a1-a2)x + (b1-b2)z + (c1-c2)) cm; primary pair relaxed vs refitC (same points)",
+    "reproduction_check": "refitC vs stored plane_abc; report fraction of frames with mean|dh| <= 0.1 cm (saved points are a subset of the points used originally)",
+    "bound_hit_definition": "split csv tilt_deg >= 4.495 or c_m <= 0.1551 or c_m >= 0.2049",
+    "rule": "GT_CLAMP_MATERIAL iff median over bound-hit frames of mean|dh| (relaxed vs refitC) > 0.5 cm. If true: T4 tilt>=4 bin and any |pitch|>=4 analysis are reported as descriptive only, and real-attitude analyses need a GT re-derivation (E6) first. If false: clamp effect called negligible and T4 is reported as is.",
+    "caveat": "the relaxed fit is a sensitivity probe, not ground truth; the bounds exist to suppress wheelbase pitch amplification and two-level flips"
+  },
+  "part_b_imu_scan": {
+    "script": "code/protrav_ros/t11_e4_excluded_imu_scan.py (isfusion env, CPU)",
+    "data": "bags_extracted_20261206/<rec>/imu/imu__data/data.csv and odometry csv if present; roscar_dataset_20261207/manifest.csv anchor timestamps; split csvs (only sample ids / rec)",
+    "metric": "1 s window mean of |w_xy| = sqrt(wx^2+wy^2) deg/s",
+    "covered": "window within +-0.5 s of an anchor of any used frame (block60 train/val/test + loro_r03 test)",
+    "threshold": "P90 of window |w_xy| over windows covered by block60 train+val frames only",
+    "candidate_segment": ">= 2 consecutive uncovered windows with |w_xy| >= threshold; speed reported if odometry available",
+    "nature": "descriptive only; output is a list of candidate time ranges for possible future GT generation, no model is evaluated",
+    "sanity": "fraction of used anchors inside the IMU time span is reported per recording (clock consistency)"
+  },
+  "write_policy": "new directory results/r550_v2/T11_E4_gt_audit/ only; run-once locks on plane_audit.csv and imu_scan_summary.json; gt/, splits/ and bags are read only"
+}

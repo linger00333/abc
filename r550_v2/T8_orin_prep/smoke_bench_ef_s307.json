@@ -1,0 +1,34 @@
+{
+  "model_tag": "ef_s307",
+  "n_ref_frames": 100,
+  "latency": {
+    "warmup": 10,
+    "iters": 20,
+    "mean_ms": 54.02483374782605,
+    "p50_ms": 53.269958996679634,
+    "p95_ms": 56.53660420211966,
+    "p99_ms": 86.2740392365958,
+    "hz": 18.510006058838446,
+    "max_rss_mb": 1127.21875
+  },
+  "parity_vs_a100_fp32": {
+    "delta_mu_p50_cm": 8.195638656616211e-08,
+    "delta_mu_p99_cm": 9.5367431640625e-07,
+    "delta_mu_max_cm": 3.814697265625e-06,
+    "delta_sigma_p50_cm": 1.1920928955078125e-07,
+    "delta_sigma_p99_cm": 4.76837158203125e-07,
+    "delta_sigma_max_cm": 2.1457672119140625e-06,
+    "mae_a100_fp32_cm": 1.6874785858392716,
+    "mae_device_cm": 1.687478598356247,
+    "delta_mae_cm": 1.2516975456122736e-08,
+    "risk_class_agreement_pct": 100.0,
+    "gates_passed": {
+      "delta_mu_p99_le_0p10": true,
+      "delta_sigma_p99_le_0p10": true,
+      "delta_mae_le_0p01": true,
+      "risk_class_ge_99p5": true
+    }
+  },
+  "backend": "torchscript",
+  "model_path": "/data/lixl/protrav_project/results/r550_v2/T8_orin_prep/protrav_ef_s307_256x640_ts.pt"
+}

@@ -1,0 +1,10 @@
+{
+  "drop_frac": 0.3,
+  "inrange_cells": 4014,
+  "v2_eval_valid_cells": 3679,
+  "v21_eval_valid_cells": 838,
+  "interior_eval_valid_cells": 750,
+  "unknown_vs_v2_pct": 77.22207121500408,
+  "unknown_vs_inrange_pct": 79.1230692575984,
+  "interior_lethal_pct": 0.0
+}

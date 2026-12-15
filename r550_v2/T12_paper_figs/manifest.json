@@ -1,0 +1,18 @@
+{
+  "script_sha256": "87e23bc9b90c67a2c2ebfe8cc8f7b74b08a58258876c03a0218987ab987c1ef5",
+  "inputs": {
+    "/data/lixl/protrav_project/results/r550_v2/T3_eval/full_block60/summary.csv": "76e457a4c3817030200b2d9a267de8dd0371b13af0eaf9b4aa01b834033075c2",
+    "/data/lixl/protrav_project/results/r550_v2/T3_eval/full_block60/sign_avg.csv": "bcf104a419ac0c970c848676296769f25422002ada34b260ce10211b6a37ce04",
+    "/data/lixl/protrav_project/results/r550_v2/T3_eval/full_block60/per_frame.csv": "879222812bd66a42ea1447839be9a2f237ec0de0b9ad96289b5e44efca717832",
+    "/data/lixl/protrav_project/results/r550_v2/T11_E2_geometry/val_check.csv": "9b21d189fc21ef268727942b07da804a43c18ebbf3c84e4d7550b05adb94b120",
+    "/data/lixl/protrav_project/results/r550_v2/T11_E2_geometry/val_check.json": "9920d0e43d76eb8acbcc0320a36daa535adced93ac04b6b34917d3b4b8fd41d3"
+  },
+  "r550_rel_pct": {
+    "0": 4.623346851310245,
+    "1": 1.8234620975810854,
+    "2": -1.6277389486106624,
+    "3": -6.210850695982601,
+    "5": -12.113387031005777
+  },
+  "elapsed_s": 3.2
+}

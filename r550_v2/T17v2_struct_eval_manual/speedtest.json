@@ -1,0 +1,17 @@
+{
+  "frames": 10,
+  "ckpt": "e6_ef_elev_s1101/best",
+  "epoch": 4,
+  "load_s": 0.22,
+  "run_s": 0.79,
+  "projected_full_s": 130.8,
+  "budget_s": 900,
+  "go": true,
+  "peak_gpu_mem_GB": 0.98,
+  "t15_consistency": {
+    "n_frame_maps": 20,
+    "max_abs_diff_cm": 0.0004876852035522461,
+    "tolerance_cm": 0.02,
+    "ok": true
+  }
+}

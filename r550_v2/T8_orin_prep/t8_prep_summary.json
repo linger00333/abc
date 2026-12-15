@@ -1,0 +1,251 @@
+{
+  "split": "block60",
+  "seed": 307,
+  "temperature": 1.0,
+  "models": {
+    "ef_s307": {
+      "model_tag": "ef_s307",
+      "method": "ef_elev",
+      "run_dir": "",
+      "test_frames": 543,
+      "best_epoch": 5,
+      "best_val_MAE_cm": 0.7810553515678447,
+      "temperature": 1.0,
+      "input_hw": [
+        256,
+        640
+      ],
+      "eager_diff_logits": 2.86102294921875e-06,
+      "eager_diff_mu": 1.9073486328125e-05,
+      "torchscript_path": "/data/lixl/protrav_project/results/r550_v2/T8_orin_prep/protrav_ef_s307_256x640_ts.pt",
+      "torchscript_size_bytes": 24477562,
+      "torchscript_sha256": "c85d56a451da8066cfc5cb6336d5ec846af46164f8934f9108df82bcd1497116",
+      "torchscript_diff_logits": 0.0,
+      "torchscript_diff_mu": 0.0,
+      "onnx": {
+        "onnx_exported": false,
+        "reason": "onnx package not installed in mamba env (kept unmodified due to mixed-NumPy ABI); TorchScript unrolled graph & FP16 parity verified instead."
+      },
+      "fp16_parity": {
+        "delta_mu_p50_cm": 0.0006820783019065857,
+        "delta_mu_p99_cm": 0.021890330314636275,
+        "delta_mu_max_cm": 0.10786247253417969,
+        "delta_sigma_p50_cm": 0.0012385845184326172,
+        "delta_sigma_p99_cm": 0.012396574020385742,
+        "delta_sigma_max_cm": 0.06761980056762695,
+        "mae_fp32_cm": 1.5288251140060565,
+        "mae_fp16_cm": 1.5286764529967616,
+        "delta_mae_cm": 0.00014866100929489257,
+        "risk_class_agreement_pct": 99.95152845477101,
+        "gates_passed": {
+          "delta_mu_p99_le_0p10": true,
+          "delta_sigma_p99_le_0p10": true,
+          "delta_mae_le_0p01": true,
+          "risk_class_ge_99p5": true
+        }
+      },
+      "benchmark_a100_b1": {
+        "fp32": {
+          "mean_ms": 11.293137010070495,
+          "p50_ms": 11.274273012531921,
+          "p95_ms": 11.309124184481334,
+          "hz": 88.54935516218958,
+          "peak_vram_gb": 0.17799711227416992
+        },
+        "fp16": {
+          "mean_ms": 10.286213551298715,
+          "p50_ms": 10.267368517816067,
+          "p95_ms": 10.340564131911378,
+          "hz": 97.21750331284365,
+          "peak_vram_gb": 0.17897510528564453
+        }
+      }
+    },
+    "ef_noafs_s307": {
+      "model_tag": "ef_noafs_s307",
+      "method": "ef_elev",
+      "run_dir": "",
+      "test_frames": 543,
+      "best_epoch": 22,
+      "best_val_MAE_cm": 0.7934245250231521,
+      "temperature": 1.0,
+      "input_hw": [
+        256,
+        640
+      ],
+      "eager_diff_logits": 2.1457672119140625e-06,
+      "eager_diff_mu": 5.7220458984375e-06,
+      "torchscript_path": "/data/lixl/protrav_project/results/r550_v2/T8_orin_prep/protrav_ef_noafs_s307_256x640_ts.pt",
+      "torchscript_size_bytes": 24210030,
+      "torchscript_sha256": "c6f0d93e05e439acccf2481b90a028042a566616f72ec3a9266d59034287b991",
+      "torchscript_diff_logits": 0.0,
+      "torchscript_diff_mu": 0.0,
+      "onnx": {
+        "onnx_exported": false,
+        "reason": "onnx package not installed in mamba env (kept unmodified due to mixed-NumPy ABI); TorchScript unrolled graph & FP16 parity verified instead."
+      },
+      "fp16_parity": {
+        "delta_mu_p50_cm": 0.001369476318359375,
+        "delta_mu_p99_cm": 0.03172618746757522,
+        "delta_mu_max_cm": 0.20300769805908203,
+        "delta_sigma_p50_cm": 0.0011310577392578125,
+        "delta_sigma_p99_cm": 0.01704262495040909,
+        "delta_sigma_max_cm": 0.11481380462646484,
+        "mae_fp32_cm": 1.5607640378273213,
+        "mae_fp16_cm": 1.5606058309091388,
+        "delta_mae_cm": 0.00015820691818246857,
+        "risk_class_agreement_pct": 99.8890637666207,
+        "gates_passed": {
+          "delta_mu_p99_le_0p10": true,
+          "delta_sigma_p99_le_0p10": true,
+          "delta_mae_le_0p01": true,
+          "risk_class_ge_99p5": true
+        }
+      },
+      "benchmark_a100_b1": {
+        "fp32": {
+          "mean_ms": 10.010063468362205,
+          "p50_ms": 9.997482993640006,
+          "p95_ms": 10.050262002914678,
+          "hz": 99.89946648795973,
+          "peak_vram_gb": 0.13714838027954102
+        },
+        "fp16": {
+          "mean_ms": 9.888713179097977,
+          "p50_ms": 9.874266004771926,
+          "p95_ms": 10.053471516584978,
+          "hz": 101.12539234262809,
+          "peak_vram_gb": 0.1152796745300293
+        }
+      }
+    },
+    "rb_static_s307": {
+      "model_tag": "rb_static_s307",
+      "method": "roadbev_mono",
+      "run_dir": "",
+      "test_frames": 543,
+      "best_epoch": 15,
+      "best_val_MAE_cm": 0.7786797412003613,
+      "temperature": 1.0,
+      "input_hw": [
+        256,
+        640
+      ],
+      "eager_diff_logits": 0.0,
+      "eager_diff_mu": 0.0,
+      "torchscript_path": "/data/lixl/protrav_project/results/r550_v2/T8_orin_prep/protrav_rb_static_s307_256x640_ts.pt",
+      "torchscript_size_bytes": 110785901,
+      "torchscript_sha256": "29dd986c654f322e88a8e97686e63feb7ca27c78a89c87624c118deabe3dab58",
+      "torchscript_diff_logits": 0.0,
+      "torchscript_diff_mu": 0.0,
+      "onnx": {
+        "onnx_exported": false,
+        "reason": "onnx package not installed in mamba env (kept unmodified due to mixed-NumPy ABI); TorchScript unrolled graph & FP16 parity verified instead."
+      },
+      "fp16_parity": {
+        "delta_mu_p50_cm": 0.0005824826657772064,
+        "delta_mu_p99_cm": 0.010965240001678533,
+        "delta_mu_max_cm": 0.10625863075256348,
+        "delta_sigma_p50_cm": 0.0004892349243164062,
+        "delta_sigma_p99_cm": 0.007762908935546875,
+        "delta_sigma_max_cm": 0.06908655166625977,
+        "mae_fp32_cm": 1.4673013512600852,
+        "mae_fp16_cm": 1.4672599527333103,
+        "delta_mae_cm": 4.139852677487177e-05,
+        "risk_class_agreement_pct": 99.96780261158544,
+        "gates_passed": {
+          "delta_mu_p99_le_0p10": true,
+          "delta_sigma_p99_le_0p10": true,
+          "delta_mae_le_0p01": true,
+          "risk_class_ge_99p5": true
+        }
+      },
+      "benchmark_a100_b1": {
+        "fp32": {
+          "mean_ms": 39.665834209299646,
+          "p50_ms": 39.60896149510518,
+          "p95_ms": 39.91870334139094,
+          "hz": 25.210613111612062,
+          "peak_vram_gb": 0.4253859519958496
+        },
+        "fp16": {
+          "mean_ms": 10.532851306779776,
+          "p50_ms": 10.511107990168966,
+          "p95_ms": 10.647890012478456,
+          "hz": 94.94105355463634,
+          "peak_vram_gb": 0.41321754455566406
+        }
+      }
+    },
+    "rb_dr_s307": {
+      "model_tag": "rb_dr_s307",
+      "method": "roadbev_mono",
+      "run_dir": "",
+      "test_frames": 543,
+      "best_epoch": 11,
+      "best_val_MAE_cm": 0.7656196053107976,
+      "temperature": 1.0,
+      "input_hw": [
+        256,
+        640
+      ],
+      "eager_diff_logits": 0.0,
+      "eager_diff_mu": 0.0,
+      "torchscript_path": "/data/lixl/protrav_project/results/r550_v2/T8_orin_prep/protrav_rb_dr_s307_256x640_ts.pt",
+      "torchscript_size_bytes": 110772707,
+      "torchscript_sha256": "66270bd569bb5a020673cf0622393dfddc7bd61682b421a7192ca3dd3134ddd0",
+      "torchscript_diff_logits": 0.0,
+      "torchscript_diff_mu": 0.0,
+      "onnx": {
+        "onnx_exported": false,
+        "reason": "onnx package not installed in mamba env (kept unmodified due to mixed-NumPy ABI); TorchScript unrolled graph & FP16 parity verified instead."
+      },
+      "fp16_parity": {
+        "delta_mu_p50_cm": 0.0005083084106445312,
+        "delta_mu_p99_cm": 0.01225621104240432,
+        "delta_mu_max_cm": 0.0963132381439209,
+        "delta_sigma_p50_cm": 0.0006129741668701172,
+        "delta_sigma_p99_cm": 0.007487940788269087,
+        "delta_sigma_max_cm": 0.09018993377685547,
+        "mae_fp32_cm": 1.4929350024538584,
+        "mae_fp16_cm": 1.4929104405926956,
+        "delta_mae_cm": 2.4561861162730736e-05,
+        "risk_class_agreement_pct": 99.95556409473578,
+        "gates_passed": {
+          "delta_mu_p99_le_0p10": true,
+          "delta_sigma_p99_le_0p10": true,
+          "delta_mae_le_0p01": true,
+          "risk_class_ge_99p5": true
+        }
+      },
+      "benchmark_a100_b1": {
+        "fp32": {
+          "mean_ms": 39.71380943985423,
+          "p50_ms": 39.66357800527476,
+          "p95_ms": 39.93606518197339,
+          "hz": 25.180158088699095,
+          "peak_vram_gb": 0.42527151107788086
+        },
+        "fp16": {
+          "mean_ms": 10.65186844120035,
+          "p50_ms": 10.639822998200543,
+          "p95_ms": 10.726431409420911,
+          "hz": 93.88024321931175,
+          "peak_vram_gb": 0.4137134552001953
+        }
+      }
+    }
+  },
+  "ref_100frames_fp32": {
+    "path": "/data/lixl/protrav_project/results/r550_v2/T8_orin_prep/ref_100frames_fp32.npz",
+    "n_frames": 100,
+    "size_bytes": 83816380,
+    "sha256": "87eb6ccbc39b4034d560fca5ae22aa253cc330297e96e6d341d5cbd98d8fae28",
+    "models": [
+      "ef",
+      "ef_noafs",
+      "rb_static",
+      "rb_dr"
+    ]
+  }
+}

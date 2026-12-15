@@ -1,0 +1,6 @@
+{
+  "purpose": "one test frame shown under clean, joint(-3,-3) and joint(-5,-5); same frame and seed in every row",
+  "seed": "seed 1101 for both models = median-MAE seed at joint(-5,-5) under the T12 rule (T12_paper_figs_v2 run.log); kept fixed across rows",
+  "frame_rule": "PREDICTION-BLIND. Candidates: block60 test frames with n_cells >= 2000 in all three conditions (n_cells from T3 per_frame.csv, model ef seed 1101; MAE column not used). For each candidate compute the std of gt_cm over valid & ~overflow cells. Pick the candidate at the 75th percentile of that std (nearest-rank, ties -> smaller sample_id): visible surface relief without the most extreme (vegetation-dominated) frames.",
+  "display": "elevation tiles +-5 cm (viridis), error tiles GT - prediction +-3 cm (RdBu_r), gray = no valid GT; front view = perturbed camera input; red filled = true ROI footprint, white dashed = static-calibration footprint; MAE (cm) on in-range cells printed in error tiles."
+}

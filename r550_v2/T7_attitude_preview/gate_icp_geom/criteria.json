@@ -1,0 +1,27 @@
+{
+  "created": "2026-12-14 09:22:34",
+  "script_sha256": "09823d17337a853279780c8e1eab712e1b19cc8515e4e455cb5872b288ac3ebf",
+  "geometry": {
+    "wheelbase": 0.1433,
+    "track": 0.1623,
+    "wheel_dia": 0.065,
+    "body": [
+      0.2718,
+      0.1894
+    ],
+    "centre": [
+      -0.007050000000000001,
+      9.999999999999593e-05
+    ],
+    "source": "R550 Ackermann drawing supplied by user 2026-12-14"
+  },
+  "schemes": [
+    "A wheel strips 60x27 mm",
+    "B body rectangle LS plane",
+    "REF old tf 3x3 cells (reference)"
+  ],
+  "selection": "A or B by lower TRAIN frame-mean pitch MAE vs IMU(gyro)",
+  "pass_rule": "val, selected scheme, IMU: r_pitch>=0.5 AND mae<=0.8*zero AND mae<plane-only",
+  "common_steps": "steps valid for A, B and REF simultaneously",
+  "caveat": "val inspected in earlier T7 diagnostics; rule fixed a priori, no tuning"
+}

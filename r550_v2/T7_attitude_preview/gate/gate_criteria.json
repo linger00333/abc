@@ -1,0 +1,53 @@
+{
+  "created": "2026-12-14 01:20:31",
+  "script_sha256": "2a2894d3aa4d26f6f2ed7146fc516cdfb04abe221e2b568f007f4d164f94a711",
+  "data": "block60_train (selection) / block60_val (check); GT elevation + IMU + odom only; no predictions read",
+  "configs": {
+    "imu_src": [
+      "quat",
+      "gyro"
+    ],
+    "contact": [
+      "ls4",
+      "sup3"
+    ],
+    "patch_op": [
+      "median",
+      "max",
+      "mean"
+    ]
+  },
+  "selection": "config minimising train frame-mean pitch MAE vs IMU",
+  "pass_rule": "on val with selected config: pooled-step Pearson r_pitch >= 0.5 AND frame-mean pitch MAE <= 0.8 x zero-change baseline MAE",
+  "info_only": [
+    "roll metrics",
+    "plane-only baseline (residual elevation set to 0)",
+    "lag scan",
+    "sup3 vs ls4"
+  ],
+  "params": {
+    "HMAX_S": 10.0,
+    "MIN_VALID_PER_PATCH": 3,
+    "MIN_STEPS_PER_FRAME": 5,
+    "patch": "3x3 cells (9 cm)",
+    "wheels_base_link": [
+      [
+        0.0789,
+        0.0991
+      ],
+      [
+        0.0789,
+        -0.0989
+      ],
+      [
+        -0.093,
+        0.0991
+      ],
+      [
+        -0.093,
+        -0.0989
+      ]
+    ],
+    "BUMP_DEG": 2.0
+  }
+}

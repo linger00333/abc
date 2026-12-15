@@ -1,0 +1,12 @@
+frame,orig_struct,orig_type,action,new_struct,new_type,reason
+r01_001555,BUMP3.1,speed_bump,rename,BUMP3,speed_bump,"same physical object as the other frames; user 2026-12-14: one ID per object, keep every frame"
+r01_001572,BUMP3.2,speed_bump,rename,BUMP3,speed_bump,"same physical object as the other frames; user 2026-12-14: one ID per object, keep every frame"
+r04_000397,MH1,speed_bump,retype,MH1,manhole,manhole exported with default type speed_bump; user 2026-12-14
+r04_000398,MH1.1,speed_bump,rename,MH1,manhole,"same physical object as the other frames; user 2026-12-14: one ID per object, keep every frame; type manhole"
+r04_000419,MH1.3,speed_bump,rename,MH1,manhole,"same physical object as the other frames; user 2026-12-14: one ID per object, keep every frame; type manhole"
+r04_000403,MH1.2,speed_bump,delete,,,GT contrast 1.0 cm at ~3.5 m vs 6-7 cm in other MH1 frames; user chose delete
+r04_000505,MH2,speed_bump,retype,MH2,manhole,manhole exported with default type speed_bump; user 2026-12-14
+r04_000601,MH4,speed_bump,retype,MH4,manhole,manhole exported with default type speed_bump; user 2026-12-14
+r04_001635,BUMP2,speed_bump,delete,,,duplicate outline of the same bump on this frame (self-intersecting); user chose keep one
+r04_001635,BUMP1,speed_bump,rename,BUMP2,speed_bump,"this is the B2 bump, 25 m from B1 BUMP1; kept this non-self-intersecting duplicate as BUMP2"
+r04_000676,POLE1,speed_bump,retype,POLE1,other,"GT ~6 cm below surroundings; user 2026-12-14: pit/depression, keep"

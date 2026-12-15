@@ -1,0 +1,37 @@
+{
+  "decision": "FAIL",
+  "val_primary": {
+    "n_frames": 119,
+    "n_steps": 2717,
+    "mae_pitch": 0.9010607797641151,
+    "plane_pitch": 0.7810657774179933,
+    "zero_pitch": 1.0216320051605896,
+    "mae_roll": 0.7519346644533549,
+    "plane_roll": 0.6626547267221918,
+    "zero_roll": 0.8738567402734783,
+    "r_pitch": 0.6627133977950002,
+    "r_roll": 0.7205122809048399,
+    "r_resid_pitch": 0.45466147271219687,
+    "r_resid_roll": 0.7440867545479359,
+    "slope_resid_pitch": 0.3656127387158856,
+    "target_pitch_std": 1.5875169254311927,
+    "split": "val",
+    "patch": 3,
+    "target": "imu",
+    "ci_full_minus_plane": "[0.1199950023461219, -0.1326416164519231, 0.3184098203814135]",
+    "ci_full_minus_zero": "[-0.12057122539647454, -0.448645223538446, 0.1286736375583443]"
+  },
+  "coverage": {
+    "train": {
+      "frames_with_future_knots": 2434,
+      "missing_pose_files": 0,
+      "anchor_time_mismatch": 0
+    },
+    "val": {
+      "frames_with_future_knots": 534,
+      "missing_pose_files": 0,
+      "anchor_time_mismatch": 0
+    }
+  },
+  "runtime_s": 26.6
+}

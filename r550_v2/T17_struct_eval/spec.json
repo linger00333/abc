@@ -1,0 +1,50 @@
+{
+  "id": "T17_struct_eval",
+  "written": "2026-12-14, before the evaluation script exists and before any prediction on these structures is computed for this analysis",
+  "status": "spec only; script and inference NOT executed",
+  "prior_exposure_disclosure": "Before this spec: r04_001497 (a B1 frame) bump contrast was reported in the T15 handoff (GT 2.89 cm; RB+Aug s1101 best 1.26; EF best 0.00-0.10 cm); r04_001494-001501 and r01_001031/033 were viewed in T14/T15 figures. B2, B3 and the manhole blobs have not been examined with any prediction. Thresholds below were fixed a priori as fractions of the GT contrast.",
+  "structures": {
+    "B1": {"type": "speed_bump", "split": "test", "source": "T16_struct_candidates/instances.npz r04_S04"},
+    "B2": {"type": "speed_bump", "split": "val", "source": "instances.npz r04_S05"},
+    "B3": {"type": "speed_bump", "split": "val", "source": "instances.npz r01_S12 + r01_S13, one physical bump; frames pooled, masks unioned if a frame is in both"},
+    "manholes": {"type": "manhole_cover", "split": "test", "source": "T16c_manhole_blobs/blobs.npz, only blobs the user confirms (to be written as T16c_manhole_blobs/labels_user_*.csv before running); M1_b3 and M2_b1 are the same blob and count once"}
+  },
+  "note_val": "B2 and B3 are in the validation split, which was used to select best.ckpt (not for training).",
+  "frames": "frames stored in the npz for each structure (>= 50% of its world cells in view)",
+  "masks_per_frame": {
+    "m": "valid & vis & ~overflow (same as T15 / dataset inrange_mask)",
+    "S": "structure BEV mask from the npz AND m",
+    "F": "flank: cells in m whose Euclidean distance to S is in (0.15, 0.45] m, excluding cells of any other labelled structure",
+    "min_cells": "frame used only if |S| >= 10 and |F| >= 20; excluded frames counted"
+  },
+  "quantities": {
+    "c_gt": "mean(GT on S) - mean(GT on F)",
+    "c_pred": "mean(pred on S) - mean(pred on F)",
+    "recovery": "c_pred / c_gt; frames with c_gt < 1.0 cm excluded and counted",
+    "secondary": ["max predicted step_fp on S (locked traversability_v21, pred p_ovf = p_first_bin + p_last_bin) vs max GT step_fp on S", "MAE on S and on F"]
+  },
+  "aggregation": "per structure x checkpoint x decoding: median recovery over frames; per model: mean of the three per-seed medians, per-seed values listed; manholes: per confirmed blob, then mean over blobs",
+  "models": {
+    "EF": "runs/e6_ef_elev_s{307,1101,2202}",
+    "RB+Aug": "runs/e6v2_roadbev_mono_dr_s{307,1101,2202}",
+    "checkpoints": "best.ckpt (primary) and latest.ckpt epoch 30 (secondary)",
+    "decoding": "expectation (primary), mode (secondary), T = 1",
+    "loading": "as T15: mamba env, run_config.json, strict=True, RosCarDataset(augment=False) with configs/roscar_ef_elev.yaml"
+  },
+  "decision_rules": {
+    "scope": "speed bumps B1-B3; primary = best.ckpt + expectation decoding; the same rules are reported for latest.ckpt as secondary; manholes descriptive only",
+    "R_A_EF_structural_deficit": "in >= 2 of 3 bumps: EF recovery < 0.25 AND RB+Aug recovery >= 0.25 AND RB+Aug >= 2 x EF",
+    "R_B_both_fail": "in >= 2 of 3 bumps: EF < 0.25 AND RB+Aug < 0.25",
+    "R_C_both_recover": "in >= 2 of 3 bumps: EF >= 0.5 AND RB+Aug >= 0.5",
+    "otherwise": "mixed / inconclusive",
+    "limits": "n = 3 bumps, no significance test; diagnostic, not a paper claim by itself"
+  },
+  "next_action_mapping": {
+    "R_A": "worth trying an EF architecture change (height hypotheses in queries or finer image features), evaluated with this same metric",
+    "R_B": "data or monocular-resolution limit; an architecture change alone is unlikely to help",
+    "R_C": "the T15 relief metric is dominated by GT noise; use structure metrics in the paper",
+    "mixed": "report per structure; no architecture decision from this probe"
+  },
+  "outputs_planned": "results/r550_v2/T17_struct_eval/: per_frame.csv, per_structure.csv, rules.json, run.log; script code/protrav_ros/t17_struct_eval.py (not yet written)",
+  "resources_planned": "GPU1 inference only, about 100 frames x 12 checkpoints, estimated < 5 min; speed test with one checkpoint first"
+}

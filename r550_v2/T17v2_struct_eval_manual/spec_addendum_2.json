@@ -1,0 +1,9 @@
+{
+ "id": "T17v2_struct_eval_manual addendum 2",
+ "written": "2026-12-14, after full run 1 stopped and before any structure metric (c_pred, recovery, rules) was computed",
+ "run_1": "Full run 1 completed GT-only frame selection (frames_selected.csv; kept counts equal the addendum-1 preview) and inference of all 12 checkpoints, then stopped at the script's T15 consistency check (not part of the spec): 160 scene-frame maps compared, max |diff| 0.50 cm > tolerance 0.02 cm. No per_frame.csv, per_structure.csv or rules.json was produced; no structure metric was computed or seen.",
+ "diagnosis": "consistency_diag.json (t17v2_consistency_diag.py, 10 T15 scene frames only): bin spacing 0.5 cm. With the T15 batch composition, mode maps equal T15 exactly and mean maps differ by <= 0.0078 cm. With the full-run composition, mode maps differ by exactly one bin (0.5 cm) in 1-4 of 57,600 cells per checkpoint (argmax near-ties); mean maps differ by <= 0.002 cm for EF and <= 0.038 cm for RB+Aug (8 of 57,600 cells > 0.02 cm), consistent with TF32 convolution numerics under different batch shapes. Model loading and data are therefore consistent with T15.",
+ "corrected_check": "mean decoding: max |diff| <= 0.05 cm; mode decoding: every differing cell differs by exactly one bin (0.5 cm +- 0.001) and differing cells <= 0.1 % of compared cells. The check still runs after inference and before metrics; failure stops the run.",
+ "rerun": "Full run 2 repeats frame selection (must reproduce frames_selected.csv byte for byte, not rewritten) and inference, then computes the spec metrics once. Run-1 script kept as t17v2_struct_eval_run1_stopped.py in this directory.",
+ "no_other_change": "Metrics, frames, models, aggregation and decision rules unchanged."
+}

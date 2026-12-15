@@ -1,0 +1,18 @@
+{
+ "step_break_m": 0.6,
+ "yaw_break_deg": 30.0,
+ "max_path_m": 4.0,
+ "min_eval_cells": 20,
+ "ring_m": [
+  0.15,
+  0.45
+ ],
+ "shift_cells": 5,
+ "clip_z_far": 4.02,
+ "clip_z_near": 1.26,
+ "splits": [
+  "val",
+  "test"
+ ],
+ "labels": "results/r550_v2/T16e_manual_label_check/labels_manual_v2_corrected_20261214.json"
+}

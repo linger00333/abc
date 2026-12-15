@@ -1,0 +1,37 @@
+{
+  "base": {
+    "train": {
+      "n_frames": 1385,
+      "n_steps": 103122,
+      "mae_pitch": 1.6242541691606722,
+      "plane_pitch": 1.11068189274418,
+      "zero_pitch": 1.3100180945959636,
+      "mae_roll": 1.2413975898105216,
+      "plane_roll": 1.016182677575234,
+      "r_pitch": 0.5052699885748064,
+      "r_roll": 0.5579989907437461,
+      "r_resid_pitch": 0.30638681851395366,
+      "r_resid_roll": 0.3301750321355073,
+      "slope_resid_pitch": 0.2147909057232781
+    },
+    "val": {
+      "n_frames": 300,
+      "n_steps": 18546,
+      "mae_pitch": 1.333408208406073,
+      "plane_pitch": 0.820863102515096,
+      "zero_pitch": 1.0656998540817095,
+      "mae_roll": 0.8576290979332469,
+      "plane_roll": 0.6220612792936674,
+      "r_pitch": 0.4821750463296884,
+      "r_roll": 0.5957430841433776,
+      "r_resid_pitch": 0.23412678492359537,
+      "r_resid_roll": 0.3624640598249894,
+      "slope_resid_pitch": 0.13641951283892123
+    }
+  },
+  "src": "gyro",
+  "contact": "ls4",
+  "note": "dev only; descriptive; any chosen setting needs a fresh gate",
+  "runtime_s": 51.6,
+  "script_sha256": "8c52593942775e17356b11d39c88d8e43713e8780ad19d52fcf5b9f2b5bb4391"
+}

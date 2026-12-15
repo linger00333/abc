@@ -1,0 +1,43 @@
+{
+  "prereg_sha256": "8d102cd5ff8ec910f06c57d0b2bf22fb3dd477369321984b04c5319b295b530c",
+  "script_sha256": "3b689d499c7fdbee95b2a8f20699fc1bc31d03fa77f36a1e33ee398c7eaf31df",
+  "traversability_v21_sha256": "dde5007e82621251bc98b34185a4720706880b15960242523230086d54336f7b",
+  "consistency_vs_T6c": {
+    "compared": 45612,
+    "mismatched_lethal_hit": 0
+  },
+  "primary_tests": [
+    {
+      "subset": "HR_all",
+      "group": "joint5",
+      "metric": "lethal_hit",
+      "n_frames": 105,
+      "n_blocks": 12,
+      "ef": 85.87301587301587,
+      "rb_dr": 83.73015873015873,
+      "ef_minus_rb_dr": 2.142857142857143,
+      "ci95_low": -1.6065876408861255,
+      "ci95_high": 6.25,
+      "ef_per_seed": "83.81;87.38;86.43",
+      "rb_dr_per_seed": "81.19;83.10;86.90",
+      "diff_per_seed": "2.62;4.29;-0.48"
+    },
+    {
+      "subset": "HR_absPitch1 [primary real]",
+      "group": "clean",
+      "metric": "lethal_hit",
+      "n_frames": 48,
+      "n_blocks": 8,
+      "ef": 87.5,
+      "rb_dr": 86.80555555555556,
+      "ef_minus_rb_dr": 0.6944444444444452,
+      "ci95_low": -12.499999999999998,
+      "ci95_high": 10.884353741496597,
+      "ef_per_seed": "87.50;87.50;87.50",
+      "rb_dr_per_seed": "87.50;85.42;87.50",
+      "diff_per_seed": "0.00;2.08;0.00"
+    }
+  ],
+  "decision": "NOT SUPPORTED",
+  "elapsed_s": 203.1
+}

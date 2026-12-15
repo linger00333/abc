@@ -1,0 +1,93 @@
+{
+  "split_csv": "/data/lixl/protrav_project/splits/block60_val.csv",
+  "split_csv_sha256": "1de2c0f57873559b749c3943693c0e8880b6486a1b488952f514a26fd1b70f69",
+  "script_sha256": "42cc2c9081a822b1c420f34368d34e9ef67644f596b69037605fec275069f076",
+  "eval_roscar_v2_sha256": "c6879361c99bd4e1b8e581b560efc72e7dd5330270e3bb730c858dc95049c60b",
+  "prereg_sha256": "25fc2f5793b6f9941c3aa251aaf913ca59249d199a41b58d8ac274d441fb8733",
+  "temperature": "T=1",
+  "batch_size": 1,
+  "conditions": [
+    "clean",
+    "rot_pitch_-1",
+    "rot_pitch_+1",
+    "rot_pitch_-2",
+    "rot_pitch_+2",
+    "rot_pitch_-3",
+    "rot_pitch_+3",
+    "rot_pitch_-5",
+    "rot_pitch_+5",
+    "rot_roll_-1",
+    "rot_roll_+1",
+    "rot_roll_-2",
+    "rot_roll_+2",
+    "rot_roll_-3",
+    "rot_roll_+3",
+    "rot_roll_-5",
+    "rot_roll_+5",
+    "joint_p-1_r-1",
+    "joint_p-1_r+1",
+    "joint_p+1_r-1",
+    "joint_p+1_r+1",
+    "joint_p-2_r-2",
+    "joint_p-2_r+2",
+    "joint_p+2_r-2",
+    "joint_p+2_r+2",
+    "joint_p-3_r-3",
+    "joint_p-3_r+3",
+    "joint_p+3_r-3",
+    "joint_p+3_r+3",
+    "joint_p-5_r-5",
+    "joint_p-5_r+5",
+    "joint_p+5_r-5",
+    "joint_p+5_r+5"
+  ],
+  "runs": {
+    "ef_s307": {
+      "method": "ef_elev",
+      "best_epoch": 5,
+      "val_MAE_cm": 0.7810553515678447
+    },
+    "ef_s1101": {
+      "method": "ef_elev",
+      "best_epoch": 4,
+      "val_MAE_cm": 0.8031240361351212
+    },
+    "ef_s2202": {
+      "method": "ef_elev",
+      "best_epoch": 7,
+      "val_MAE_cm": 0.7720260498259316
+    },
+    "rb_static_s307": {
+      "method": "roadbev_mono",
+      "best_epoch": 15,
+      "val_MAE_cm": 0.7786797412003613
+    },
+    "rb_static_s1101": {
+      "method": "roadbev_mono",
+      "best_epoch": 12,
+      "val_MAE_cm": 0.7732768314266858
+    },
+    "rb_static_s2202": {
+      "method": "roadbev_mono",
+      "best_epoch": 7,
+      "val_MAE_cm": 0.7614273333165111
+    },
+    "rb_dr_s307": {
+      "method": "roadbev_mono",
+      "best_epoch": 11,
+      "val_MAE_cm": 0.7656196053107976
+    },
+    "rb_dr_s1101": {
+      "method": "roadbev_mono",
+      "best_epoch": 17,
+      "val_MAE_cm": 0.7792030198148326
+    },
+    "rb_dr_s2202": {
+      "method": "roadbev_mono",
+      "best_epoch": 16,
+      "val_MAE_cm": 0.7698264775150115
+    }
+  },
+  "n_rows": 160974,
+  "elapsed_s": 2014.8
+}

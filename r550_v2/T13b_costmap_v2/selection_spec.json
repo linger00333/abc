@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-14",
+  "purpose": "revised candidate pools for hand-picked ILLUSTRATIVE figures; no quantitative claim",
+  "why_revised": "T13 Gallery C counted GT overflow (out-of-range objects) as lethal in ranking and overlay, so top rows were overflow misses shared by both models; T13 Gallery F ranked by lowest gain, which also picked RoadBEV+Aug recoveries. T13 outputs kept unchanged.",
+  "models_seed": "rb_dr (RoadBEV+Aug) and ef (EF-Elev), seed 1101 for both, as in T13",
+  "C2_costmap": "T6d hazard definition: cells = GT plane_valid & ~GT overflow; GT hazard = GT non_ovf_lethal (step_fp>2.5 cm or slope>15 deg); predicted hazard = pred non_ovf_lethal (s>1, predicted overflow ignored); per model E = false + missed hazard cells; score h = [E_rb(c)-E_ef(c)] - [E_rb(clean)-E_ef(clean)] per strong condition c (joint +-5 x4, pitch +-5 x2); filters: >=1500 T6d cells, E_ef(c) < E_rb(c), h > 0, oracle MPPI path on GT cost feasible (no GT-lethal contact and goal reached; CPU generator 900000+frame index); at most one frame per block_id per condition; top 10 per condition. Display: cost 0..1 YlOrRd; dark = hazard; slate = overflow (GT) or predicted overflow p_ovf>0.5; magenta = false hazard; cyan = missed hazard (both on T6d cells); MPPI paths with T6c settings on predicted cost and lethal (incl. p_ovf>0.5), scored on GT lethal incl. overflow as in T6c.",
+  "F2_limitations": "over strong conditions: frames with n_cells>=2000, clean MAE <= 3.0 cm for both models, EF MAE(c) > RoadBEV+Aug MAE(c); score l = MAE_ef(c) - MAE_rb(c); pooled over conditions; at most one per block_id; top 12"
+}
